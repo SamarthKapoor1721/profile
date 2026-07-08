@@ -1,13 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
 import CountUp from "@/components/ui/count-up";
-import LiveChart from "@/components/ui/live-chart";
-import GlowBorder from "@/components/ui/glow-border";
+import { SpiderCrest } from "@/components/ui/spider-hero-3d";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
-import { ArrowRight, ArrowUpRight, TrendingUp, Activity } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+// The Three.js emblem is heavy + client-only — code-split it and show the
+// static SVG crest while the WebGL canvas boots.
+const SpiderHero3D = dynamic(() => import("@/components/ui/spider-hero-3d"), {
+  ssr: false,
+  loading: () => <SpiderCrest className="h-full w-full opacity-80" />,
+});
 
 const stats = [
   { label: "Forecast accuracy", value: 92, suffix: "%" },
@@ -151,16 +157,16 @@ export default function Hero() {
             </motion.dl>
           </div>
 
-          {/* Right: live dashboard — the "spider-radar" data panel */}
+          {/* Right: the 3D Spider-Man emblem — the chest crest, spun in its web */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="relative w-full max-w-md"
             >
-              <span className="comic-tag absolute -top-3 left-6 z-10">live data feed</span>
-              <HeroDashboard />
+              <span className="comic-tag absolute -top-1 left-6 z-10">the friendly neighborhood dev</span>
+              <SpiderHero3D className="aspect-square w-full" />
             </motion.div>
           </div>
         </div>
@@ -171,90 +177,5 @@ export default function Hero() {
         <span className="h-8 w-px bg-gradient-to-b from-foreground-subtle/60 to-transparent animate-pulse" />
       </div>
     </section>
-  );
-}
-
-function HeroDashboard() {
-  const [live, setLive] = useState(0.5);
-  const [prev, setPrev] = useState(0.5);
-
-  const handleValue = (v: number) => {
-    setPrev(live);
-    setLive(v);
-  };
-
-  const confidence = (live * 100).toFixed(1);
-  const delta = ((live - prev) * 100).toFixed(2);
-  const up = live >= prev;
-
-  return (
-    <GlowBorder always innerClassName="overflow-hidden">
-      {/* Title bar */}
-      <div className="flex items-center gap-2 border-b border-border-soft px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-foreground/15" />
-        <span className="h-3 w-3 rounded-full bg-foreground/15" />
-        <span className="h-3 w-3 rounded-full bg-foreground/15" />
-        <span className="ml-2 font-mono text-[11px] text-foreground-subtle">
-          model-monitor · live
-        </span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] text-primary-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary-500 animate-pulse" />
-          streaming
-        </span>
-      </div>
-
-      {/* Live metric */}
-      <div className="px-5 pt-5">
-        <div className="flex items-end justify-between">
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-foreground-subtle">
-              Model confidence
-            </div>
-            <div className="mt-1 font-mono text-3xl font-semibold text-foreground tabular-nums">
-              {confidence}
-              <span className="text-foreground-subtle text-xl">%</span>
-            </div>
-          </div>
-          <div
-            className={`flex items-center gap-1 font-mono text-sm tabular-nums ${
-              up ? "text-primary-400" : "text-accent-amber"
-            }`}
-          >
-            <TrendingUp className={`h-4 w-4 ${up ? "" : "rotate-180"}`} />
-            {up ? "+" : ""}
-            {delta}
-          </div>
-        </div>
-      </div>
-
-      {/* Chart */}
-      <div className="px-2 pt-2">
-        <LiveChart height={140} onValue={handleValue} />
-      </div>
-
-      {/* Mini stat strip */}
-      <div className="grid grid-cols-3 divide-x divide-border-soft border-t border-border-soft font-mono">
-        {[
-          { k: "p50", v: "38ms" },
-          { k: "p99", v: "47ms" },
-          { k: "req/s", v: "1.2k" },
-        ].map((m) => (
-          <div key={m.k} className="px-4 py-3">
-            <div className="text-[10px] uppercase tracking-wider text-foreground-subtle">
-              {m.k}
-            </div>
-            <div className="mt-0.5 text-sm text-foreground tabular-nums">{m.v}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Terminal line */}
-      <div className="flex items-center gap-2 border-t border-border-soft px-4 py-3 font-mono text-[12px] text-foreground-subtle">
-        <Activity className="h-3.5 w-3.5 text-primary-400" />
-        <span className="text-primary-400">$</span>
-        <span>eval --suite fintech</span>
-        <span className="inline-block h-3.5 w-1.5 bg-primary-500 animate-caret-blink" />
-      </div>
-    </GlowBorder>
   );
 }

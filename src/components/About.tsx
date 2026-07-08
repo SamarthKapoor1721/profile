@@ -100,7 +100,7 @@ export default function About() {
         {/* Capability radar — a literal spider-chart, on theme */}
         <GlassPanel className="lg:col-span-2 p-6 md:p-8 rounded-xl spidey-sense halftone">
           <div className="flex items-center justify-between">
-            <span className="label-mono">🕸 skill radar</span>
+            <span className="label-mono">↳ skill radar · the spider-chart</span>
             <span className="chip">self-assessed</span>
           </div>
 
