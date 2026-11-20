@@ -6,19 +6,18 @@ import Projects from "@/components/Projects";
 import Certifications from "@/components/Certifications";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
-import RevealOnScroll from "@/components/ui/reveal-on-scroll";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <About />
+      <Skills />
       <TechMarquee />
-      <RevealOnScroll><About /></RevealOnScroll>
-      <RevealOnScroll><Skills /></RevealOnScroll>
-      <RevealOnScroll><Projects /></RevealOnScroll>
-      <RevealOnScroll><Certifications /></RevealOnScroll>
-      <RevealOnScroll><Experience /></RevealOnScroll>
-      <RevealOnScroll><Contact /></RevealOnScroll>
+      <Projects />
+      <Experience />
+      <Certifications />
+      <Contact />
     </>
   );
 }

@@ -30,11 +30,10 @@ const rowB: Tech[] = [
   { name: "Vite", slug: "vite" },
 ];
 
-function LogoMark({ slug, name }: Tech) {
+function LogoMark({ slug }: Tech) {
   return (
     <span
-      role="img"
-      aria-label={name}
+      aria-hidden="true"
       className="block h-6 w-6 shrink-0 bg-foreground-muted transition-colors duration-300 group-hover/pill:bg-primary-400"
       style={{
         WebkitMaskImage: `url(https://cdn.simpleicons.org/${slug})`,
@@ -55,13 +54,14 @@ function Row({ items, reverse }: { items: Tech[]; reverse?: boolean }) {
   return (
     <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_6%,white_94%,transparent)]">
       <div
-        className="flex w-max gap-3 animate-scroll hover:[animation-play-state:paused]"
+        className="flex w-max gap-3 animate-scroll hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:animate-none"
         style={reverse ? ({ "--animation-direction": "reverse" } as React.CSSProperties) : undefined}
       >
         {row.map((t, i) => (
           <span
             key={`${t.slug}-${i}`}
-            className="group/pill flex shrink-0 items-center gap-2.5 rounded-full border-2 border-foreground bg-background-elevated px-4 py-2 whitespace-nowrap shadow-ink-sm transition-colors"
+            aria-hidden={i >= items.length ? true : undefined}
+            className={`group/pill flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-border-soft bg-background-elevated px-4 py-2 ${i >= items.length ? "motion-reduce:hidden" : ""}`}
           >
             <LogoMark slug={t.slug} name={t.name} />
             <span className="font-mono text-sm text-foreground-muted group-hover/pill:text-primary-500 transition-colors">
@@ -76,9 +76,9 @@ function Row({ items, reverse }: { items: Tech[]; reverse?: boolean }) {
 
 export default function TechMarquee() {
   return (
-    <div className="relative border-y-[3px] border-foreground bg-background-elevated/40 py-6 overflow-hidden halftone">
+    <div className="relative overflow-hidden border-y border-border-soft bg-background-elevated/40 py-6">
       <div className="container-prose mb-4">
-        <span className="label-mono">↳ web-shooter loadout · tools I build with</span>
+        <span className="label-mono">Tools I build with</span>
       </div>
       <div className="space-y-3">
         <Row items={rowA} />

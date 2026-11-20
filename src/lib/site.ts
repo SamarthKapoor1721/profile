@@ -14,4 +14,6 @@ export const siteConfig = {
   title: "Samarth Kapoor — AI Product Manager · Data Science · Fintech",
   description:
     "Portfolio of Samarth Kapoor — AI Product Manager building data-driven financial products at the intersection of AI, fintech, and product strategy.",
+  // Drop the PDF at public/resume.pdf — the preview/download button reads it from here.
+  resumeUrl: "/resume.pdf",
 };

@@ -1,15 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassPanel from "@/components/ui/GlassPanel";
-import TiltCard from "@/components/ui/tilt-card";
 import { projects, type Project } from "@/data/projects";
 import { ArrowUpRight, X, Github, ExternalLink } from "lucide-react";
 
 export default function Projects() {
   const [active, setActive] = useState<Project | null>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActive(null);
+    };
+    window.addEventListener("keydown", dismiss);
+    return () => window.removeEventListener("keydown", dismiss);
+  }, [active]);
 
   return (
     <section id="projects" className="container-prose py-24 md:py-32">
@@ -29,49 +38,32 @@ export default function Projects() {
             transition={{ delay: i * 0.05, duration: 0.55 }}
             className="relative h-full"
           >
-            <TiltCard className="group h-full rounded-xl">
-              <button
-                onClick={() => setActive(p)}
-                className="relative z-10 w-full text-left rounded-xl glass p-6 h-full flex flex-col justify-between
-                           transition-colors duration-300 hover:border-primary-500/30 focus-ring"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="chip-accent chip">{p.category}</span>
-                    <span className="font-mono text-xs text-foreground-subtle">{p.year}</span>
-                  </div>
-
-                  <h3 className="mt-5 font-display text-2xl tracking-wide text-foreground group-hover:text-primary-500 transition-colors">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-base text-foreground-muted leading-relaxed line-clamp-3">
-                    {p.tagline}
-                  </p>
+            <button
+              onClick={() => setActive(p)}
+              type="button"
+              className="group flex h-full min-h-64 w-full flex-col justify-between rounded-2xl border border-border-soft bg-background-panel p-6 text-left transition-colors hover:border-primary/40 hover:bg-[#282824] focus-ring sm:p-7"
+            >
+              <div className="w-full">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="chip chip-accent">{p.category}</span>
+                  <span className="text-sm text-foreground-subtle">{p.year}</span>
                 </div>
+                <h3 className="mt-5 text-[clamp(1.4rem,2.5vw,2rem)] leading-tight tracking-tight text-foreground">{p.title}</h3>
+                <p className="mt-2 leading-relaxed text-foreground-muted">{p.tagline}</p>
+              </div>
 
-                <div className="mt-6 pt-4 border-t-2 border-dashed border-border-soft">
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.stack.slice(0, 4).map((t) => (
-                      <span
-                        key={t}
-                        className="text-[11px] font-mono text-foreground-subtle border-2 border-border-soft rounded-full px-2 py-0.5"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                    {p.stack.length > 4 && (
-                      <span className="text-[11px] font-mono text-foreground-subtle pl-1 flex items-center">
-                        +{p.stack.length - 4}
-                      </span>
-                    )}
-                  </div>
-
-                  <span className="mt-5 inline-flex items-center gap-1 font-scrawl text-base text-foreground-muted group-hover:text-primary-500 transition-colors">
-                    open case file <ArrowUpRight className="h-4 w-4" />
-                  </span>
+              <div className="mt-6 w-full border-t border-border-soft pt-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {p.stack.slice(0, 4).map((technology) => (
+                    <span key={technology} className="chip">{technology}</span>
+                  ))}
+                  {p.stack.length > 4 && <span className="chip">+{p.stack.length - 4}</span>}
                 </div>
-              </button>
-            </TiltCard>
+                <span className="mt-5 flex items-center justify-between gap-2 text-sm text-foreground-muted transition-colors group-hover:text-primary">
+                  View case study <ArrowUpRight size={16} aria-hidden />
+                </span>
+              </div>
+            </button>
           </motion.article>
         ))}
       </div>
@@ -186,6 +178,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               ))}
             </ul>
           </div>
+          <Link href={`/projects/${project.slug}`} className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-bold text-primary hover:underline focus-ring">
+            Open project page <ArrowUpRight size={16} aria-hidden />
+          </Link>
         </GlassPanel>
       </motion.div>
     </motion.div>

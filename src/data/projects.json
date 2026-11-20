@@ -123,17 +123,79 @@
     }
   },
   {
-    "title": "StudyVault",
+    "title": "INPUT",
     "slug": "studyvault-three-omega.vercel.app",
-    "tagline": "This project helps in managing your study material",
+    "tagline": "Your intelligent study vault",
     "category": "Education",
     "year": "2026",
-    "problem": "",
-    "approach": "",
-    "stack": [],
-    "impact": [],
+    "problem": "\nIt solves the problem of scattered study materials. Instead of juggling notes, PDFs, videos, bookmarks, and calendars across multiple apps, this project centralizes everything into one workspace with AI-powered assistance to help you learn from your own materials.",
+    "approach": "Bring all your study materials into one place, then use AI to help you learn from them—ask questions about your notes and PDFs, generate quizzes, and track your progress over time.",
+    "stack": [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Tailwind CSS",
+      "v4",
+      "TanStack",
+      "Query Zustand",
+      "React Router",
+      "React Markdown",
+      "Recharts",
+      "Lucide React",
+      "Axios date-fns",
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "Prisma 7",
+      "PostgreSQL",
+      "JWT",
+      "bcrypt",
+      "Multer",
+      "pdf-parse",
+      "Google Generative AI",
+      "Docker Compose ESLint"
+    ],
+    "impact": [
+      "For learners, it eliminates app-switching by unifying notes, PDFs, videos, bookmarks, and calendar in one place, while the AI layer turns static materials into interactive study tools—asking questions about uploaded PDFs, generating quizzes, and tracking progress—effectively giving each user a personalized tutor without needing multiple subscriptions or tools."
+    ],
     "links": {
       "demo": "https://studyvault-three-omega.vercel.app/"
+    }
+  },
+  {
+    "title": "Event Scout ",
+    "slug": "event-scout",
+    "tagline": "Unlock conference attendee data — discover events, extract speakers, enrich contacts, and export actionable reports.",
+    "category": "Data ",
+    "year": "2026",
+    "problem": "Conference attendee intelligence was traditionally a manual, time-consuming process: navigating event websites, copy-pasting speaker and company details into spreadsheets, searching LinkedIn profiles one by one, deduplicating entries across pages or years, and manually comparing data to identify trends. EventScout solves this by automating the entire pipeline—scraping conference sites, normalizing and deduplicating extracted data, automatically enriching contacts with LinkedIn profiles via fuzzy matching, comparing year-over-year attendance, and exporting clean, actionable reports. It transforms fragmented, unstructured web data into structured contact intelligence at scale.",
+    "approach": "The approach is to treat conference and contact data as an end-to-end workflow rather than separate tasks. It starts with an **Event Finder** that searches for relevant summits, conferences, and roundtables based on role, industry, and location—so you don't have to hunt for events manually. Once you've found an event, the **Scraper** automatically browses the event website (even crawling multiple pages) and extracts all speakers and companies. The **LinkedIn enrichment** layer then finds matching profiles for those extracted people, while the **Company POC finder** lets you do the reverse—paste a list of target companies and discover who works there. Finally, the **Dedupe/Clean List** tool compares any new list against your existing master list and removes duplicates, so you're left with only fresh contacts. The whole idea is: find events, extract attendees, enrich contacts, and clean your lists—all in one place, without switching between tabs, spreadsheets, and LinkedIn.",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Playwright",
+      "Puppeteer",
+      "Axios",
+      "Cheerio",
+      "xlsx",
+      "string-similarity",
+      "fuse.js",
+      "Server-Sent Events (SSE)"
+    ],
+    "impact": [
+      "- Turns hours of manual conference research into minutes of automated scraping and enrichment",
+      "- Eliminates copy-paste errors and incomplete data by normalizing names, companies, and designations across multiple sources",
+      "- Surfaces year-over-year trends—who returned, who dropped off, which companies are recurring—without building custom comparison spreadsheets",
+      "- Enriches raw attendee lists with verified LinkedIn profiles using free, keyless search, removing the need for manual LinkedIn prospecting",
+      "- Supplements event scraping with proactive lead generation: discover new events by role/industry and find decision-makers at target companies",
+      "- Prevents wasted outreach by deduplicating new contact lists against existing master lists before any campaign",
+      "- Produces ready-to-use Excel, CSV, and JSON exports that plug directly into CRM or outreach workflows"
+    ],
+    "links": {
+      "github": "https://github.com/SamarthKapoor1721/Event-Scrapper"
     }
   }
 ]

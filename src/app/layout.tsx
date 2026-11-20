@@ -1,41 +1,29 @@
 import type { Metadata } from "next";
-import { Inter, Architects_Daughter, Bangers, JetBrains_Mono } from "next/font/google";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ScrollProgress from "@/components/ui/scroll-progress";
 import CommandPalette from "@/components/ui/command-palette";
 import { siteUrl, siteConfig } from "@/lib/site";
 
-// Comic-strip type system (Direction A · Comic Strip) — per the brief,
-// "bold comic display + clean sans body":
-//   sans  — Inter               → body copy, the clean readable voice
-//   boom  — Bangers             → display / headlines, the bold inked shout
-//   scrawl— Architects Daughter → annotations, eyebrows, sketchy captions (used sparingly)
-//   mono  — JetBrains Mono       → chips, terminal, data readouts
-const sans = Inter({
-  subsets: ["latin"],
+const sans = localFont({
+  src: [
+    { path: "./fonts/almarai-300.woff2", weight: "300" },
+    { path: "./fonts/almarai-400.woff2", weight: "400" },
+    { path: "./fonts/almarai-700.woff2", weight: "700" },
+    { path: "./fonts/almarai-800.woff2", weight: "800" },
+  ],
   variable: "--font-sans",
   display: "swap",
 });
 
-const boom = Bangers({
-  subsets: ["latin"],
+const serif = localFont({
+  src: "./fonts/instrument-serif-italic.woff2",
   weight: "400",
-  variable: "--font-boom",
-  display: "swap",
-});
-
-const scrawl = Architects_Daughter({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-scrawl",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
+  style: "italic",
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -62,26 +50,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const hasResume = existsSync(join(process.cwd(), "public", siteConfig.resumeUrl));
+
   return (
-    <html
-      lang="en"
-      data-theme="light"
-      suppressHydrationWarning
-      className={`${sans.variable} ${boom.variable} ${scrawl.variable} ${jetbrains.variable}`}
-    >
-      <head>
-        {/* Set theme before paint to prevent FOUC. Paper daylight is the default. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`,
-          }}
-        />
-      </head>
-      <body className="min-h-screen overflow-x-hidden">
+    <html lang="en" data-theme="dark" className={`${sans.variable} ${serif.variable}`}>
+      <body className="min-h-screen">
         <CommandPalette>
-          <ScrollProgress />
-          <Navbar />
-          <main>{children}</main>
+          <a href="#main-content" className="skip-link">Skip to content</a>
+          <Navbar hasResume={hasResume} />
+          <main id="main-content">{children}</main>
           <Footer />
         </CommandPalette>
       </body>

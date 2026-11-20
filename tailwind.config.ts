@@ -6,7 +6,6 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Tokens are CSS variables; light/dark are swapped at :root.
         background: {
           DEFAULT: "rgb(var(--bg) / <alpha-value>)",
           elevated: "rgb(var(--bg-elevated) / <alpha-value>)",
@@ -29,23 +28,23 @@ const config: Config = {
           emerald: "rgb(var(--accent-emerald) / <alpha-value>)",
           amber: "rgb(var(--accent-amber) / <alpha-value>)",
           danger: "rgb(var(--accent-danger) / <alpha-value>)",
-          // Legacy aliases repointed onto the new palette so any stray
-          // reference still renders on-theme rather than breaking the build.
           cyan: "rgb(var(--accent-emerald) / <alpha-value>)",
           gold: "rgb(var(--accent-amber) / <alpha-value>)",
           red: "rgb(var(--accent-danger) / <alpha-value>)",
         },
       },
+      borderColor: {
+        "border-soft": "rgb(var(--border-soft))",
+        "border-strong": "rgb(var(--border-strong))",
+      },
       fontFamily: {
-        // Comic-strip type system. `sans`/`display`/`mono` keep their semantic
-        // names so existing utility classes keep working — they just speak comic now.
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-boom)", "Impact", "system-ui", "sans-serif"],
-        scrawl: ["var(--font-scrawl)", "Comic Sans MS", "cursive"],
-        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
+        display: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-instrument)", "Georgia", "serif"],
+        scrawl: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "monospace"],
       },
       backgroundImage: {
-        // Comic halftone dot screen — the signature shading of an inked panel.
         "grid-fade":
           "linear-gradient(to bottom, transparent, rgb(var(--bg)) 88%), radial-gradient(rgb(var(--fg) / 0.08) 22%, transparent 23%)",
         halftone: "radial-gradient(rgb(var(--fg) / 0.08) 22%, transparent 23%)",
@@ -53,13 +52,12 @@ const config: Config = {
           "radial-gradient(circle at 50% 0%, rgb(var(--primary-500) / 0.12), transparent 60%)",
       },
       boxShadow: {
-        // Hard, offset "ink" shadows — no blur, like a printed comic drop.
-        glow: "4px 6px 0 rgb(var(--primary-500))",
-        "glow-emerald": "4px 6px 0 rgb(var(--primary-500))",
-        ink: "3px 4px 0 rgb(var(--fg) / 0.85)",
-        "ink-sm": "2px 2px 0 rgb(var(--fg) / 0.85)",
-        "ink-lg": "5px 7px 0 rgb(var(--fg) / 0.9)",
-        panel: "3px 4px 0 rgb(var(--fg) / 0.18)",
+        glow: "0 12px 32px rgb(0 0 0 / 0.28)",
+        "glow-emerald": "0 12px 32px rgb(0 0 0 / 0.28)",
+        ink: "0 8px 24px rgb(0 0 0 / 0.22)",
+        "ink-sm": "0 3px 10px rgb(0 0 0 / 0.18)",
+        "ink-lg": "0 12px 32px rgb(0 0 0 / 0.28)",
+        panel: "none",
       },
       keyframes: {
         float: {

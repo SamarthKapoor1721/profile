@@ -2,248 +2,118 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme switch — circular reveal (View Transitions API).
-   Disable default crossfade; the JS animates clip-path on ::view-transition-new(root). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-old(root) {
-  z-index: 1;
-}
-::view-transition-new(root) {
-  z-index: 2;
-}
-
 @layer base {
-  /* ═══════════════════════ LIGHT (default) — Comic-book daylight ═══════════════════════
-     Inked panels on aged newsprint paper. Spidey red is the spot color, ink-blue
-     is the annotation/secondary. Bold primaries, halftone shading, hard outlines. */
-  :root,
-  :root[data-theme="light"] {
-    color-scheme: light;
-
-    --bg: 232 228 219;        /* #E8E4DB — desk / gutter */
-    --bg-elevated: 244 241 234; /* #F4F1EA — paper panel */
-    --bg-panel: 244 241 234;
-
-    --fg: 26 26 26;           /* #1A1A1A — ink */
-    --fg-muted: 74 70 62;     /* #4A463E */
-    --fg-subtle: 110 104 92;  /* #6E685C */
-
-    /* Spidey red — the brand spot color */
-    --primary-50: 250 224 222;
-    --primary-400: 224 80 72;
-    --primary-500: 214 52 44;  /* #D6342C */
-    --primary-600: 178 38 32;
-    --primary-900: 92 20 16;
-
-    --accent-emerald: 214 52 44;  /* legacy alias → red so stray refs stay on-theme */
-    --accent-amber: 224 168 46;   /* #E0A82E — comic gold, used sparingly */
-    --accent-danger: 214 52 44;
-
-    /* Ink-blue — the annotation / secondary spot color (#2B59C3) */
-    --ink-blue: 43 89 195;
-
-    --hairline: 42 42 42 / 0.20;
-    --border-soft: 42 42 42 / 0.55;
-    --border-strong: 42 42 42 / 0.95;
-
-    /* "glass" surfaces are reskinned as solid inked paper panels */
-    --glass-bg: 244 241 234 / 1;
-    --glass-bg-strong: 244 241 234 / 1;
-    --glass-border: 42 42 42 / 0.9;
-    --glass-border-strong: 26 26 26 / 1;
-
-    --panel-highlight: 255 255 255 / 0;
-    --panel-shadow: 26 26 26 / 0.85;
-
-    --scrollbar-track: 232 228 219;
-    --scrollbar-thumb: 42 42 42 / 0.45;
-
-    --body-glow:
-      radial-gradient(circle at 12% -6%, rgba(214, 52, 44, 0.06), transparent 42%),
-      radial-gradient(circle at 88% 4%, rgba(43, 89, 195, 0.06), transparent 42%);
-  }
-
-  /* ═══════════════════════ DARK — Midnight comic ═══════════════════════
-     Same inked panels, but printed on black newsprint. Brighter spot colors. */
-  :root[data-theme="dark"] {
+  :root {
     color-scheme: dark;
-
-    --bg: 18 17 16;           /* near-ink desk */
-    --bg-elevated: 30 28 25;  /* dark paper panel */
-    --bg-panel: 30 28 25;
-
-    --fg: 244 241 234;        /* paper ink-on-dark */
-    --fg-muted: 184 178 167;
-    --fg-subtle: 138 132 122;
-
-    --primary-50: 92 20 16;
-    --primary-400: 240 96 88;
-    --primary-500: 224 64 56;
-    --primary-600: 198 48 42;
-    --primary-900: 250 224 222;
-
-    --accent-emerald: 224 64 56;
-    --accent-amber: 240 192 80;
-    --accent-danger: 224 64 56;
-
-    --ink-blue: 96 138 235;
-
-    --hairline: 244 241 234 / 0.16;
-    --border-soft: 244 241 234 / 0.42;
-    --border-strong: 244 241 234 / 0.85;
-
-    --glass-bg: 30 28 25 / 1;
-    --glass-bg-strong: 30 28 25 / 1;
-    --glass-border: 244 241 234 / 0.85;
-    --glass-border-strong: 244 241 234 / 1;
-
-    --panel-highlight: 255 255 255 / 0;
-    --panel-shadow: 0 0 0 / 0.9;
-
-    --scrollbar-track: 18 17 16;
-    --scrollbar-thumb: 244 241 234 / 0.4;
-
-    --body-glow:
-      radial-gradient(circle at 12% -6%, rgba(224, 64, 56, 0.10), transparent 42%),
-      radial-gradient(circle at 88% 4%, rgba(96, 138, 235, 0.08), transparent 42%);
+    --bg: 0 0 0;
+    --bg-elevated: 16 16 16;
+    --bg-panel: 33 33 33;
+    --fg: 225 224 204;
+    --fg-muted: 181 179 167;
+    --fg-subtle: 151 149 137;
+    --primary-50: 244 242 230;
+    --primary-400: 232 229 210;
+    --primary-500: 222 219 200;
+    --primary-600: 196 192 171;
+    --primary-900: 57 54 45;
+    --accent-emerald: 176 190 159;
+    --accent-amber: 221 190 140;
+    --accent-danger: 247 151 139;
+    --hairline: 225 224 204 / 0.12;
+    --border-soft: 225 224 204 / 0.16;
+    --border-strong: 225 224 204 / 0.3;
+    --glass-bg: 16 16 16 / 1;
+    --glass-bg-strong: 25 25 24 / 1;
+    --glass-border: 225 224 204 / 0.12;
+    --glass-border-strong: 225 224 204 / 0.18;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans;
-    background-image: var(--body-glow);
-    background-attachment: fixed;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
+  body { @apply bg-background font-sans text-foreground; }
+  ::selection { background: rgb(var(--primary-500)); color: #000; }
+  :focus-visible { outline: 2px solid rgb(var(--primary-500)); outline-offset: 4px; }
 
-  ::selection {
-    background: rgb(var(--primary-500) / 0.25);
-    color: rgb(var(--fg));
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
-
-  ::-webkit-scrollbar { width: 9px; height: 9px; }
-  ::-webkit-scrollbar-track { background: rgb(var(--scrollbar-track)); }
-  ::-webkit-scrollbar-thumb {
-    background: rgb(var(--scrollbar-thumb));
-    border-radius: 6px;
-    border: 2px solid rgb(var(--scrollbar-track));
-  }
-  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--fg-subtle)); }
 }
 
 @layer components {
-  /* Inked comic panels. The old "glass" classes are reskinned in place so every
-     GlassPanel across the site becomes a paper panel with a hard offset ink drop. */
-  .glass,
-  .comic-panel {
-    background: rgb(var(--glass-bg));
-    border: 2.5px solid rgb(var(--glass-border));
-    box-shadow: 3px 4px 0 rgb(var(--panel-shadow));
-  }
+  .container-prose { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14; }
+  .glass, .glass-strong, .comic-panel { background: rgb(var(--glass-bg)); border: 1px solid rgb(var(--glass-border)); }
+  .glass-strong { background: rgb(var(--glass-bg-strong)); border-color: rgb(var(--glass-border-strong)); }
+  .text-gradient, .text-accent { @apply text-foreground; }
+  .hairline { border-top: 1px solid rgb(var(--hairline)); }
+  .label-mono, .kicker { @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-foreground-muted; }
+  .comic-tag { @apply inline-flex rounded-full bg-background-panel px-3 py-1 text-xs text-foreground; }
+  .chip { @apply inline-flex items-center rounded-full border border-border-soft px-2.5 py-1 text-xs text-foreground-muted; }
+  .chip-accent { @apply border-primary/20 bg-primary/5 text-primary; }
+  .focus-ring { @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary; }
+  .skip-link { @apply fixed left-4 top-2 z-[250] -translate-y-[150%] rounded-md bg-primary px-4 py-2 text-black focus:translate-y-0; }
 
-  .glass-strong {
-    background: rgb(var(--glass-bg-strong));
-    border: 3px solid rgb(var(--glass-border-strong));
-    box-shadow: 5px 7px 0 rgb(var(--panel-shadow));
+  .portfolio-nav { @apply pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 md:top-6; }
+  .portfolio-nav-bar {
+    @apply pointer-events-auto mx-auto flex max-w-[800px] items-center justify-between gap-4 rounded-b-2xl bg-black px-4 pb-2.5 pt-2 sm:px-6 md:rounded-b-[1.5rem] lg:px-7;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.18);
   }
+  .portfolio-mobile-nav { @apply pointer-events-auto mx-auto mt-2 max-w-[800px] rounded-2xl border border-border-soft bg-background-elevated p-2; }
+  .portfolio-mobile-nav:not([hidden]) { @apply grid; }
 
-  /* Hand-drawn irregular corners — the tell-tale of a sketched panel. */
-  .comic-panel {
-    border-radius: 14px 10px 16px 11px;
+  .hero-frame {
+    @apply relative isolate flex overflow-hidden rounded-2xl bg-[#262820] md:rounded-[2rem];
+    min-height: min(850px, calc(100svh - 1.5rem));
   }
-
-  .text-gradient {
-    @apply text-foreground;
+  .hero-frame video, .hero-frame img { object-position: 52% center; }
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(0,0,0,0.31), transparent 36%, rgba(0,0,0,0.18) 51%, rgba(0,0,0,0.86) 100%);
   }
-
-  /* Spot-color emphasis for select headline words — solid spidey red, no gradient. */
-  .text-accent {
-    color: rgb(var(--primary-500));
+  .hero-layout {
+    @apply relative mx-auto grid w-full max-w-[1540px] items-end gap-7 self-end px-5 pb-8 pt-40 sm:px-9 sm:pb-11 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:pb-14 xl:px-16;
   }
-
-  .container-prose {
-    @apply mx-auto w-full max-w-6xl px-6 md:px-10;
+  .hero-layout > :first-child { @apply lg:col-span-8; }
+  .hero-summary { @apply max-w-[23rem] pb-1 lg:col-span-4 lg:justify-self-end; }
+  .hero-title {
+    font-size: clamp(3.7rem, 14.4vw, 13.25rem);
+    line-height: 0.86;
+    letter-spacing: -0.07em;
+    font-weight: 400;
+    text-shadow: 0 3px 30px rgb(0 0 0 / 0.26);
   }
+  .hero-availability { @apply text-xs font-bold uppercase tracking-[0.14em] text-foreground/90 sm:text-sm; }
+  .hero-asterisk { @apply pointer-events-none absolute text-[0.34em] font-bold text-primary; top: 0.26em; right: -0.58em; }
+  .hero-cta { @apply inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-primary py-1 pl-4 pr-1 text-sm font-bold text-black transition-colors hover:bg-primary-50; }
+  .hero-cta > span { @apply grid h-9 w-9 place-items-center rounded-full bg-black text-primary transition-transform group-hover:scale-105; }
+  .video-control { @apply absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/55 text-primary hover:bg-black md:right-5 md:top-5; }
+  .hero-frame .video-control { @apply top-[4.25rem] lg:top-5; }
 
-  .hairline {
-    border-top: 2px dashed rgb(var(--hairline));
+  @media (min-width: 1024px) {
+    .hero-title { font-size: clamp(6rem, 12.45vw, 13.25rem); }
+    .hero-frame { min-height: min(850px, calc(100svh - 3rem)); }
   }
-
-  /* Section eyebrow / annotation — sketchy handwriting in ink-blue. */
-  .label-mono {
-    @apply inline-flex items-center gap-2 font-scrawl text-sm tracking-normal normal-case;
-    color: rgb(var(--ink-blue));
-  }
-
-  /* Tech tag/chip — monospace ability tag with a hard ink outline. */
-  .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-mono font-medium tracking-wide;
-    border: 2px solid rgb(var(--border-strong));
-    background: rgb(var(--bg-elevated));
-    color: rgb(var(--fg-muted));
-    box-shadow: 1.5px 1.5px 0 rgb(var(--panel-shadow));
-  }
-
-  .chip-accent {
-    border-color: rgb(var(--primary-500));
-    color: rgb(var(--primary-500));
-    background: rgb(var(--primary-500) / 0.08);
-  }
-
-  /* Blue rotated "post-it" annotation tag — points at intent, like the wireframe. */
-  .comic-tag {
-    @apply inline-block font-scrawl text-xs px-2 py-0.5;
-    color: #fff;
-    background: rgb(var(--ink-blue));
-    border: 2px solid rgb(var(--fg));
-    border-radius: 8px;
-    transform: rotate(-2deg);
-    box-shadow: 2px 2px 0 rgb(var(--panel-shadow));
-  }
-
-  /* Red scrawled kicker — the "POW"-style call-out beside a headline. */
-  .kicker {
-    @apply inline-block font-scrawl text-sm px-2.5 py-0.5;
-    color: #fff;
-    background: rgb(var(--primary-500));
-    border: 2px solid rgb(var(--fg));
-    transform: rotate(-1.5deg);
-  }
-
-  .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60 focus-visible:ring-offset-2;
-    --tw-ring-offset-color: rgb(var(--bg));
+  @media (max-width: 640px) {
+    .hero-shade { background: linear-gradient(180deg, #0004, transparent 24%, #0005 40%, #000e 100%); }
+    .hero-frame { min-height: max(36rem, calc(100svh - 1.5rem)); }
+    .hero-title { font-size: clamp(3.75rem, 20vw, 7.5rem); }
   }
 }
 
 @layer utilities {
-  .mask-fade-b {
-    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
-            mask-image: linear-gradient(to bottom, black 70%, transparent);
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
   }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mask-fade-b { mask-image: linear-gradient(to bottom, black 70%, transparent); }
   .text-balance { text-wrap: balance; }
-
-  /* Halftone dot shading fill — kept faint so it never fights text on top. */
-  .halftone {
-    background-image: radial-gradient(rgb(var(--fg) / 0.08) 22%, transparent 23%);
-    background-size: 13px 13px;
-  }
-
-  /* Spidey-sense: hover lift, slight tilt, and a hard accent-colored ink glow. */
-  .spidey-sense {
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .spidey-sense:hover {
-    transform: translateY(-3px) rotate(-0.4deg);
-    box-shadow: 4px 6px 0 rgb(var(--primary-500));
-  }
 }

@@ -38,7 +38,11 @@ export default function CommandPalette({ children }: { children: React.ReactNode
 
   const go = (hash: string) => () => {
     setOpen(false);
-    document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+    if (window.location.pathname === "/") {
+      document.querySelector(hash)?.scrollIntoView();
+    } else {
+      window.location.assign(`/${hash}`);
+    }
   };
   const ext = (url: string) => () => {
     setOpen(false);
@@ -54,7 +58,7 @@ export default function CommandPalette({ children }: { children: React.ReactNode
       { id: "experience", label: "Experience", hint: "Work history", icon: Briefcase, action: go("#experience") },
       { id: "contact", label: "Contact", hint: "Get in touch", icon: Mail, action: go("#contact") },
       { id: "email", label: "Email me", hint: "kapoorsammy05@gmail.com", icon: Mail, action: ext("mailto:kapoorsammy05@gmail.com"), keywords: "mail message" },
-      { id: "github", label: "GitHub", hint: "Open profile", icon: Github, action: ext("https://github.com/"), keywords: "code repo" },
+      { id: "github", label: "GitHub", hint: "Open profile", icon: Github, action: ext("https://github.com/SamarthKapoor1721"), keywords: "code repo" },
       { id: "linkedin", label: "LinkedIn", hint: "Open profile", icon: Linkedin, action: ext("https://linkedin.com/") },
     ],
     [],

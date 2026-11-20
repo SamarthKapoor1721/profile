@@ -9,25 +9,31 @@ import Button from "@/components/ui/Button";
 import { Github, Linkedin, Mail, Send, CheckCircle2 } from "lucide-react";
 
 const schema = z.object({
-  name: z.string().min(2, "Please enter your name"),
+  name: z.string().min(2, "Please enter your name").max(100, "Name must be 100 characters or fewer"),
   email: z.string().email("Please enter a valid email"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  message: z.string().min(10, "Message must be at least 10 characters").max(5000, "Message must be 5,000 characters or fewer"),
 });
 
 type FieldErrors = Partial<Record<keyof z.infer<typeof schema>, string>>;
+
+const deliveryError = "Your message couldn’t be sent. Please use the email link to reach me directly.";
 
 export default function Contact() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [sent, setSent] = useState(false);
   const [pending, setPending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    if (pending) return;
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    setSubmitError("");
     const data = {
-      name: String(fd.get("name") ?? ""),
-      email: String(fd.get("email") ?? ""),
-      message: String(fd.get("message") ?? ""),
+      name: String(fd.get("name") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      message: String(fd.get("message") ?? "").trim(),
     };
     const parsed = schema.safeParse(data);
     if (!parsed.success) {
@@ -41,10 +47,24 @@ export default function Contact() {
     }
     setErrors({});
     setPending(true);
-    await new Promise((r) => setTimeout(r, 900));
-    setPending(false);
-    setSent(true);
-    e.currentTarget.reset();
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...parsed.data, website: fd.get("website") }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok || result.dev) {
+        setSubmitError(deliveryError);
+        return;
+      }
+      form.reset();
+      setSent(true);
+    } catch {
+      setSubmitError(deliveryError);
+    } finally {
+      setPending(false);
+    }
   };
 
   return (
@@ -58,16 +78,13 @@ export default function Contact() {
 
       <div className="mt-14 grid gap-6 lg:grid-cols-5">
         {/* Direct channels */}
-        <GlassPanel className="lg:col-span-2 p-6 md:p-8 rounded-xl spidey-sense">
-          <h3 className="font-display text-2xl tracking-wide text-foreground">Reach the desk</h3>
-          <p className="mt-1 font-scrawl text-base text-foreground-subtle">
-            The fastest ways to reach me.
-          </p>
+        <GlassPanel className="lg:col-span-2 p-6 md:p-8 rounded-2xl">
+          <h3 className="font-display text-2xl tracking-wide text-foreground">Reach out directly</h3>
 
           <div className="mt-6 space-y-3">
             <ContactRow icon={Mail} label="kapoorsammy05@gmail.com" href="mailto:kapoorsammy05@gmail.com" />
             <ContactRow icon={Linkedin} label="LinkedIn" href="https://linkedin.com/" />
-            <ContactRow icon={Github} label="GitHub" href="https://github.com/" />
+            <ContactRow icon={Github} label="GitHub" href="https://github.com/SamarthKapoor1721" />
           </div>
         </GlassPanel>
 
@@ -77,6 +94,7 @@ export default function Contact() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
+              role="status"
               className="flex flex-col items-center text-center py-16"
             >
               <CheckCircle2 className="h-12 w-12 text-primary-400" />
@@ -87,6 +105,8 @@ export default function Contact() {
             </motion.div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="space-y-5">
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" hidden />
+              {submitError && <p role="alert" className="text-sm text-accent-danger">{submitError}</p>}
               <Field name="name" label="Name" placeholder="Ada Lovelace" error={errors.name} />
               <Field
                 name="email"
@@ -133,13 +153,13 @@ function ContactRow({
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel="noreferrer"
-      className="group flex items-center gap-3 rounded-[10px_12px_9px_13px] border-2 border-foreground bg-background-elevated
-                 px-4 py-3 shadow-ink-sm hover:-translate-y-0.5 hover:shadow-ink transition-all focus-ring"
+      className="group flex items-center gap-3 rounded-xl border border-border-soft bg-background-elevated
+                 px-3 py-3 hover:border-primary/40 transition-colors focus-ring"
     >
-      <span className="rounded-md border-2 border-foreground p-2 group-hover:bg-primary-500 transition-colors">
-        <Icon className="h-4 w-4 text-foreground group-hover:text-white transition-colors" />
+      <span className="rounded-md border border-border-soft p-2">
+        <Icon className="h-4 w-4 text-primary" />
       </span>
-      <span className="text-base text-foreground-muted group-hover:text-foreground transition-colors">
+      <span className="min-w-0 break-words text-sm text-foreground-muted group-hover:text-foreground transition-colors">
         {label}
       </span>
     </a>
@@ -162,7 +182,7 @@ function Field({
   error?: string;
 }) {
   const baseCls =
-    "w-full rounded-[10px] border-2 border-foreground bg-background-elevated px-4 py-2.5 text-base font-sans " +
+    "w-full rounded-xl border border-border-soft bg-black/30 px-4 py-2.5 text-base font-sans " +
     "text-foreground placeholder:text-foreground-subtle/60 " +
     "focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 " +
     "transition-all";
@@ -170,12 +190,12 @@ function Field({
     <label className="block">
       <span className="font-scrawl text-base text-foreground-muted mb-1.5 block">{label}</span>
       {textarea ? (
-        <textarea name={name} rows={4} placeholder={placeholder} className={baseCls} />
+        <textarea name={name} aria-invalid={!!error} aria-describedby={error ? `${name}-error` : undefined} rows={4} placeholder={placeholder} className={baseCls} />
       ) : (
-        <input name={name} type={type} placeholder={placeholder} className={baseCls} />
+        <input name={name} aria-invalid={!!error} aria-describedby={error ? `${name}-error` : undefined} type={type} placeholder={placeholder} className={baseCls} />
       )}
       {error && (
-        <span className="mt-1.5 text-xs text-accent-danger block">{error}</span>
+        <span id={`${name}-error`} className="mt-1.5 text-xs text-accent-danger block">{error}</span>
       )}
     </label>
   );

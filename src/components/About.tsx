@@ -1,17 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import SectionHeading from "@/components/ui/SectionHeading";
-import GlassPanel from "@/components/ui/GlassPanel";
-import {
-  Radar,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  ResponsiveContainer,
-} from "recharts";
+import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from "recharts";
+import { ScrollRevealText, WordsPullUp } from "@/components/ui/words-pull-up";
 
 const radarData = [
   { axis: "AI / Agents", score: 90 },
@@ -39,132 +30,68 @@ const pillars = [
 
 export default function About() {
   return (
-    <section id="about" className="container-prose py-24 md:py-32">
-      <SectionHeading
-        eyebrow="About"
-        title="Working at the seam of AI and finance."
-        description="I focus on the intersection of machine learning, high-volume data systems, and fintech infrastructure — from payments networks to agentic ML pipelines and the product strategy that ties them together."
-      />
+    <section id="about" className="container-prose py-16 md:py-24">
+      <div className="rounded-[1.75rem] border border-border-soft bg-background-elevated px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-24">
+        <div className="text-center">
+          <p className="kicker">About</p>
+          <h2 className="mx-auto mt-5 max-w-3xl text-[clamp(2.5rem,6vw,6.5rem)] leading-[0.92] tracking-[-0.065em]">
+            <WordsPullUp
+              segments={[{ text: "Working at the seam" }, { text: "of AI and finance.", className: "inline-block font-serif italic tracking-[-0.025em]" }]}
+              className="flex flex-wrap justify-center gap-x-[0.22em] gap-y-[0.06em]"
+            />
+          </h2>
+          <ScrollRevealText text="I focus on the intersection of machine learning, high-volume data systems, and fintech infrastructure — from payments networks to agentic ML pipelines and the product strategy that ties them together." />
+        </div>
 
-      <div className="mt-14 grid gap-6 lg:grid-cols-5">
-
-        {/* Profile + bio — the origin-story narration panel */}
-        <GlassPanel className="lg:col-span-3 p-6 md:p-8 rounded-xl spidey-sense">
-          <div className="flex flex-col sm:flex-row gap-6">
-            <Portrait />
-
-            <div className="flex-1 min-w-0 flex flex-col">
-              <span className="label-mono">↳ narration caption · origin story</span>
-              <h3 className="mt-1 font-display text-2xl tracking-wide text-foreground">
-                PANEL · ORIGIN STORY
-              </h3>
-              <p className="mt-3 text-base text-foreground-muted leading-relaxed">
-                A developer who also manages product. I bridge machine-learning
-                systems and financial infrastructure — designing robust LLM
-                evaluation pipelines, deploying cash-flow forecasting models, and
-                mapping the rails money moves across. I&apos;d rather measure than
-                guess: every parameter gets tracked and optimized.
+        <div className="mt-12 grid gap-9 border-t border-border-soft pt-9 lg:mt-16 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:pt-12">
+          <div className="grid content-start gap-5 sm:grid-cols-[8.5rem_1fr]">
+            <Image src="/images/passport_photo.jpeg" alt="Samarth Kapoor" width={136} height={170} className="aspect-[4/5] rounded-xl object-cover grayscale-[45%]" />
+            <div>
+              <h3 className="text-2xl tracking-tight">Samarth Kapoor</h3>
+              <p className="mt-1 text-sm text-foreground-subtle">AI Product Manager</p>
+              <p className="mt-4 leading-relaxed text-foreground-muted">
+                A developer who also manages product. I bridge machine-learning systems and financial infrastructure — designing robust LLM evaluation pipelines, deploying cash-flow forecasting models, and mapping the rails money moves across. I&apos;d rather measure than guess: every parameter gets tracked and optimized.
               </p>
-
-              <dl className="mt-6 border-t-2 border-dashed border-border-soft pt-4 grid grid-cols-2 gap-x-4 gap-y-3 font-mono text-xs">
-                <Meta k="Role" v="AI PM · Research" />
-                <Meta k="Focus" v="Fintech · ML" />
-                <Meta k="Based" v="India · Remote" />
-                <Meta k="Status" v="Open to roles" accent />
+              <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
+                {[["Role", "AI PM · Research"], ["Focus", "Fintech · ML"], ["Based", "India · Remote"], ["Status", "Open to roles"]].map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-foreground-subtle">{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
               </dl>
             </div>
           </div>
 
-          {/* Pillars */}
-          <div className="mt-8 grid sm:grid-cols-3 gap-4">
-            {pillars.map((p, i) => (
-              <motion.div
-                key={p.title}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-                className="rounded-[10px_12px_9px_13px] p-4 border-2 border-foreground bg-background/40 shadow-ink-sm spidey-sense"
-              >
-                <div className="font-display text-base tracking-wide text-foreground">
-                  {p.title}
-                </div>
-                <p className="mt-2 text-sm text-foreground-muted leading-relaxed">
-                  {p.body}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </GlassPanel>
+          <figure className="min-w-0 rounded-2xl border border-border-soft bg-black/25 px-3 pt-4 sm:px-5">
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 text-sm text-foreground">
+              Skill radar <span className="text-xs text-foreground-subtle">Self-assessed</span>
+            </figcaption>
+            <ul className="sr-only">
+              {radarData.map(({ axis, score }) => <li key={axis}>{axis}: {score} out of 100</li>)}
+            </ul>
+            <div className="h-52 w-full" aria-hidden="true">
+              <ResponsiveContainer width="100%" height="100%">
+                <RadarChart data={radarData} outerRadius="65%">
+                  <PolarGrid stroke="rgb(var(--border-soft))" />
+                  <PolarAngleAxis dataKey="axis" tick={{ fill: "rgb(var(--fg-muted))", fontSize: 11 }} />
+                  <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} axisLine={false} />
+                  <Radar dataKey="score" stroke="rgb(var(--primary-500))" fill="rgb(var(--primary-500))" fillOpacity={0.16} strokeWidth={1.5} isAnimationActive={false} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          </figure>
+        </div>
 
-        {/* Capability radar — a literal spider-chart, on theme */}
-        <GlassPanel className="lg:col-span-2 p-6 md:p-8 rounded-xl spidey-sense halftone">
-          <div className="flex items-center justify-between">
-            <span className="label-mono">↳ skill radar · the spider-chart</span>
-            <span className="chip">self-assessed</span>
-          </div>
-
-          <div className="mt-4 h-[280px] flex items-center justify-center">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart data={radarData} margin={{ top: 20, right: 30, bottom: 20, left: 30 }}>
-                <PolarGrid stroke="rgb(var(--border-soft))" />
-                <PolarAngleAxis
-                  dataKey="axis"
-                  tick={{ fill: "rgb(var(--fg-muted))", fontSize: 12, fontFamily: "var(--font-sans)" }}
-                />
-                <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} axisLine={false} />
-                <Radar
-                  dataKey="score"
-                  stroke="rgb(var(--primary-500))"
-                  fill="rgb(var(--primary-500))"
-                  fillOpacity={0.18}
-                  strokeWidth={2}
-                />
-              </RadarChart>
-            </ResponsiveContainer>
-          </div>
-        </GlassPanel>
+        <div className="mt-9 grid gap-6 border-t border-border-soft pt-8 md:grid-cols-3">
+          {pillars.map(({ title, body }) => (
+            <div key={title}>
+              <h3 className="text-lg tracking-tight text-foreground">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
-  );
-}
-
-function Meta({ k, v, accent }: { k: string; v: string; accent?: boolean }) {
-  return (
-    <div>
-      <span className="text-foreground-subtle">{k}: </span>
-      <span className={accent ? "text-primary-400" : "text-foreground"}>{v}</span>
-    </div>
-  );
-}
-
-function Portrait() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative shrink-0 w-full sm:w-44 group mx-auto sm:mx-0"
-    >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border-soft bg-background/80">
-        <Image
-          src="/images/passport_photo.jpeg"
-          alt="Samarth Kapoor"
-          fill
-          sizes="(min-width: 768px) 176px, 70vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          priority
-        />
-      </div>
-      <div className="mt-3 text-center sm:text-left">
-        <div className="font-display text-sm font-semibold text-foreground">
-          Samarth Kapoor
-        </div>
-        <div className="mt-0.5 text-xs text-foreground-subtle">
-          AI Product Manager
-        </div>
-      </div>
-    </motion.div>
   );
 }

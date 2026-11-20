@@ -15,10 +15,10 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px",
-          background: "#080B10",
+          background: "#101010",
           backgroundImage:
-            "radial-gradient(circle at 15% 0%, rgba(16,185,129,0.25), transparent 45%), radial-gradient(circle at 90% 100%, rgba(16,185,129,0.12), transparent 40%)",
-          color: "#E6EDF3",
+            "radial-gradient(circle at 15% 0%, rgba(222,219,200,0.15), transparent 45%), radial-gradient(circle at 90% 100%, rgba(222,219,200,0.07), transparent 40%)",
+          color: "#E1E0CC",
           fontFamily: "sans-serif",
         }}
       >
@@ -31,16 +31,16 @@ export default function OpengraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "rgba(16,185,129,0.15)",
-              border: "1px solid rgba(16,185,129,0.4)",
-              color: "#34D399",
+              background: "rgba(222,219,200,0.08)",
+              border: "1px solid rgba(222,219,200,0.3)",
+              color: "#DEDBC8",
               fontSize: 30,
               fontWeight: 700,
             }}
           >
             S
           </div>
-          <div style={{ fontSize: 22, color: "#8B949E", letterSpacing: 2 }}>
+          <div style={{ fontSize: 22, color: "#B5B3A7", letterSpacing: 2 }}>
             PORTFOLIO
           </div>
         </div>
@@ -49,16 +49,16 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05 }}>
             Samarth Kapoor
           </div>
-          <div style={{ fontSize: 38, color: "#10B981", marginTop: 16 }}>
+          <div style={{ fontSize: 38, color: "#DEDBC8", marginTop: 16 }}>
             AI Product Manager · Data Science &amp; Fintech
           </div>
         </div>
 
-        <div style={{ fontSize: 24, color: "#8B949E", display: "flex", gap: 24 }}>
+        <div style={{ fontSize: 24, color: "#B5B3A7", display: "flex", gap: 24 }}>
           <span>Agentic ML</span>
-          <span style={{ color: "#30363D" }}>/</span>
+          <span style={{ color: "#5D5B52" }}>/</span>
           <span>Payments &amp; markets</span>
-          <span style={{ color: "#30363D" }}>/</span>
+          <span style={{ color: "#5D5B52" }}>/</span>
           <span>Data products</span>
         </div>
       </div>
