@@ -1,0 +1,76 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: #101010;
+}
+
+.wordmark {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.16em 0.23em;
+  max-width: calc(100% - 2rem);
+  color: rgb(var(--fg));
+  font-size: clamp(2.65rem, 9.8vw, 10rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.067em;
+  text-align: center;
+}
+
+.word { display: inline-flex; }
+.word > span { display: block; opacity: 0; }
+
+.line {
+  position: absolute;
+  top: 52%;
+  inset-inline: -1%;
+  height: max(2px, 0.035em);
+  background: #dc987b;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.intro[data-phase="pending"] { animation: intro-fallback 650ms step-end forwards; }
+.intro[data-phase="playing"] .line { animation: draw-line 850ms cubic-bezier(.65,0,.3,1) both; }
+.intro[data-phase="playing"] .word > span {
+  animation: form-letter 420ms cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(350ms + var(--letter) * 28ms);
+}
+.intro[data-phase="playing"] .wordmark {
+  animation: wordmark-to-nav 730ms 1150ms cubic-bezier(.65,0,.25,1) both;
+}
+.intro[data-phase="playing"] .backdrop {
+  animation: reveal-portfolio 760ms 1320ms cubic-bezier(.7,0,.2,1) both;
+}
+
+@keyframes intro-fallback { to { visibility: hidden; } }
+@keyframes draw-line {
+  0% { clip-path: inset(0 100% 0 0); transform: none; }
+  48% { clip-path: inset(0); }
+  100% { clip-path: inset(0 0 0 100%); transform: none; }
+}
+@keyframes form-letter {
+  from { opacity: 0; transform: translateY(0.17em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wordmark-to-nav {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--land-x), var(--land-y)) scale(0.065); }
+}
+@keyframes reveal-portfolio { to { transform: translateY(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}

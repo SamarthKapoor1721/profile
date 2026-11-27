@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { z } from "zod";
+import ContactWaves from "@/components/ContactWaves";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassPanel from "@/components/ui/GlassPanel";
 import Button from "@/components/ui/Button";
@@ -80,7 +81,7 @@ export default function Contact() {
 
       <div className="mt-14 grid gap-6 lg:grid-cols-5">
         {/* Direct channels */}
-        <GlassPanel className="lg:col-span-2 p-6 md:p-8 rounded-2xl">
+        <GlassPanel className="flex flex-col rounded-2xl p-6 md:p-8 lg:col-span-2">
           <h3 className="font-display text-2xl tracking-wide text-foreground">Reach out directly</h3>
 
           <div className="mt-6 space-y-3">
@@ -88,6 +89,7 @@ export default function Contact() {
             <ContactRow icon={Linkedin} label="LinkedIn" href={siteConfig.linkedinUrl} />
             <ContactRow icon={Github} label="GitHub" href={siteConfig.githubUrl} />
           </div>
+          <ContactWaves />
         </GlassPanel>
 
         {/* Form */}

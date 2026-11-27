@@ -86,3 +86,148 @@
     animation: none;
   }
 }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(100deg, #101b25f5, #1e303ee8),
+    url("/media/portfolio-hero.jpg") center / cover;
+}
+
+.overlay::backdrop { background: transparent; }
+
+.overlay[data-closing="true"] {
+  pointer-events: none;
+}
+
+.overlayHeader {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem clamp(1.25rem, 5vw, 5rem);
+}
+
+.fullWheel {
+  position: absolute;
+  inset: 6rem 50% 4rem 0;
+  max-width: 64rem;
+  mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
+}
+
+.wheelHint {
+  position: absolute;
+  bottom: 1.5rem;
+  width: 100%;
+  padding: 0 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #b9c7cf;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay[open] > * { animation: reveal-wheel-content 400ms ease-out; }
+  .overlay[data-closing="true"] > * { opacity: 0; transition: opacity 200ms ease-out; }
+}
+
+@keyframes reveal-wheel-content {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .fullWheel :global(.option-wheel) {
+    --ow-font-size: clamp(1.85rem, 7.5vw, 2.75rem) !important;
+    --ow-inset: 24px !important;
+  }
+}
+
+.details {
+  position: absolute;
+  inset: 6rem clamp(1.25rem, 6vw, 6rem) 4rem 52%;
+  display: grid;
+  align-items: center;
+  perspective: 850px;
+}
+
+.detailCard {
+  position: relative;
+  max-width: 30rem;
+  width: 100%;
+  perspective: 900px;
+}
+
+.cardFaces {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 350ms cubic-bezier(.22,1,.36,1);
+}
+
+.detailCard[data-flipped="true"] .cardFaces { transform: rotateY(180deg); }
+
+.cardFace {
+  grid-area: 1 / 1;
+  min-height: clamp(15rem, 32vh, 22rem);
+  padding: clamp(1.25rem, 3vw, 3rem);
+  border: 1px solid rgb(226 232 240 / 0.22);
+  border-radius: 1.5rem;
+  background: linear-gradient(140deg, #2b3e4b, #18252f);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.23);
+  backface-visibility: hidden;
+}
+
+.cardFront { display: grid; place-items: center; }
+.cardBack { transform: rotateY(180deg); }
+.detailCard[data-flipped="false"] .cardBack { pointer-events: none; }
+.cardBack a { position: relative; z-index: 3; }
+
+.flipButton {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  border-radius: 1.5rem;
+  cursor: pointer;
+}
+
+.detailCard[data-flipped="true"] .cardFaces { position: relative; z-index: 3; pointer-events: none; }
+.detailCard[data-flipped="true"] .cardBack a { pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cardFaces { transition: none; }
+}
+
+.detailLogo {
+  display: block;
+  width: clamp(4rem, 9vw, 7rem);
+  height: clamp(4rem, 9vw, 7rem);
+  background: #b0be9f;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+
+.detailCard h3 { font-size: clamp(1.35rem, 3vw, 2.4rem); font-weight: 600; }
+.detailCard p { margin-top: 0.6rem; font-size: clamp(1rem, 1.5vw, 1.2rem); color: #c6d2d9; line-height: 1.6; }
+.detailCard a { display: inline-block; margin-top: 1.1rem; color: #dce8ce; text-decoration: underline; text-underline-offset: 0.25em; }
+
+@media (max-width: 760px) {
+  .fullWheel { inset: 5rem 0 43%; }
+  .details { inset: 58% 1.25rem 3rem; }
+  .detailCard { max-width: none; }
+  .cardFace { min-height: min(11rem, 30dvh); padding: 0.9rem 1rem; }
+  .detailCard h3 { margin-top: 0; }
+  .detailCard p { margin-top: 0.25rem; font-size: 1rem; line-height: 1.45; }
+  .detailCard a { margin-top: 0.55rem; }
+  .wheelHint { bottom: 0.6rem; font-size: 0.75rem; }
+}

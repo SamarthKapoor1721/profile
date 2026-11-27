@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ResumeButton from "@/components/ui/ResumeButton";
+import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
 import { useCommandPalette } from "@/components/ui/command-palette";
 import { Menu, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -39,14 +40,14 @@ export default function Navbar({ hasResume }: { hasResume: boolean }) {
         onClick={() => setMenuOpen(false)}
         className={cn("rounded-sm text-foreground/80 transition-colors hover:text-foreground focus-ring", mobile && "px-4 py-2.5")}
       >
-        {label}
+        <RandomLetterSwap label={label} />
       </Link>
     ));
 
   return (
     <header className="portfolio-nav">
       <div className="portfolio-nav-bar">
-        <Link href={home ? "#hero" : "/"} onClick={() => setMenuOpen(false)} className="rounded-sm text-sm font-bold tracking-tight focus-ring" aria-label="Samarth Kapoor home">
+        <Link href={home ? "#hero" : "/"} onClick={() => setMenuOpen(false)} className="rounded-sm text-sm font-bold tracking-tight focus-ring" aria-label="Samarth Kapoor home" data-portfolio-brand>
           SK<span aria-hidden className="ml-0.5 text-foreground-muted">.</span>
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-5 text-sm md:flex lg:gap-8">
