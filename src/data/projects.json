@@ -1,5 +1,110 @@
 [
   {
+    "title": "EventScout",
+    "slug": "event-scout",
+    "tagline": "Event and lead intelligence for conference research",
+    "category": "Data & Automation",
+    "year": "2026",
+    "problem": "Conference sites list speakers across different pages and formats. Turning those lists into usable leads takes manual research and cleanup.",
+    "approach": "Built a React and Node.js platform that collects public conference speaker data and matches it to LinkedIn profiles using fuzzy scoring. The collection pipeline uses Node.js and Python, with manual review when automated collection stops. A Manifest V3 Chrome extension supports user-initiated collection.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Playwright",
+      "Python",
+      "Chrome Extension (Manifest V3)"
+    ],
+    "impact": [
+      "Consolidates speaker collection and profile matching in one workflow.",
+      "Exports results to Excel and CSV for review and follow-up."
+    ],
+    "links": {
+      "github": "https://github.com/SamarthKapoor1721/Event-Scrapper"
+    },
+    "image": "/images/projects/event-scout.webp"
+  },
+  {
+    "slug": "fintech-intelligence-risk-analytics",
+    "title": "FinTech Intelligence & Risk Analytics",
+    "tagline": "A Streamlit dashboard for UPI fraud, credit risk, and AML monitoring",
+    "problem": "Fraud, credit risk, and anti-money-laundering signals are easier to review when analysts can explore them in one dashboard.",
+    "approach": "Built an eight-component Streamlit platform with CSV ingestion. Trained fraud models on 5,000+ UPI transactions and added buy now, pay later (BNPL) default prediction and anti-money-laundering (AML) monitoring modules.",
+    "stack": [
+      "Python",
+      "Streamlit",
+      "scikit-learn",
+      "Pandas",
+      "NumPy"
+    ],
+    "impact": [
+      "Achieved 75% accuracy and improved fraud recall by 19% through feature engineering and class balancing.",
+      "The two risk modules flagged an 18–25% high-risk transaction segment for review.",
+      "Supports CSV datasets of more than 5,000 rows."
+    ],
+    "category": "FinTech",
+    "year": "2026",
+    "links": {
+      "demo": "https://finshieldai.streamlit.app/"
+    },
+    "image": "/images/projects/fintech-intelligence.webp"
+  },
+  {
+    "slug": "roomora",
+    "title": "Roomora",
+    "tagline": "AI-assisted rental management for owners, tenants, and staff",
+    "problem": "Rental teams need a shared workspace for listings, tenant applications, leases, invoices, and maintenance.",
+    "approach": "Built a React and Express platform backed by MongoDB Atlas and Prisma, with JWT and Google OAuth. A FastAPI service reviews screening documents using NVIDIA NIM with a rule-based fallback. Property owners make the final decisions.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Prisma",
+      "FastAPI",
+      "NVIDIA NIM"
+    ],
+    "impact": [
+      "Supports four user roles across five rental workflows.",
+      "Provides two document-screening paths for owner review."
+    ],
+    "category": "AI & Full Stack",
+    "year": "2026",
+    "links": {
+      "demo": "https://roomora-fawn.vercel.app/welcome"
+    },
+    "image": "/images/projects/roomora.webp"
+  },
+  {
+    "slug": "timevault-dapp",
+    "title": "TimeVault",
+    "tagline": "Time-locked secret messages on Ethereum",
+    "problem": "A sender needs to set a future unlock time without putting the full message on-chain.",
+    "approach": "Built a Solidity contract with four functions and two events, and tested it locally with Hardhat and on Sepolia. Message content lives on IPFS through Pinata. The contract records the content hash and unlock conditions.",
+    "stack": [
+      "Solidity",
+      "Hardhat",
+      "React",
+      "Ethers.js",
+      "IPFS",
+      "Pinata",
+      "MetaMask",
+      "Tailwind CSS",
+      "Vite",
+      "Ethereum Sepolia"
+    ],
+    "impact": [
+      "Built a 15-component React interface across Home, Send, Inbox, and Sent.",
+      "Integrated MetaMask, countdown timers, and live transaction feedback."
+    ],
+    "category": "Blockchain",
+    "year": "2026",
+    "links": {
+      "demo": "https://timevault-black.vercel.app/"
+    },
+    "image": "/images/projects/timevault.webp"
+  },
+  {
     "slug": "caltrack",
     "title": "CalTrack",
     "tagline": "Lightweight full-stack calorie & exercise tracker",
@@ -26,62 +131,6 @@
     }
   },
   {
-    "slug": "fintech-intelligence-risk-analytics",
-    "title": "FinTech Intelligence & Risk Analytics",
-    "tagline": "AI-driven financial intelligence and risk monitoring dashboard",
-    "problem": "Financial institutions and analysts lacked a unified platform to monitor fraud risks, AML activities, UPI growth trends, and market intelligence in a single lightweight system.",
-    "approach": "Built a modular Streamlit-based analytics dashboard integrating fraud detection, AML verification, market analysis, and UPI forecasting modules. Designed each feature as an independent Python module with scalable architecture and real-time visualization support.",
-    "stack": [
-      "Python",
-      "Streamlit",
-      "Pandas",
-      "NumPy",
-      "Scikit-learn",
-      "Matplotlib",
-      "Machine Learning",
-      "Financial Analytics"
-    ],
-    "impact": [
-      "Unified multiple FinTech intelligence workflows into a single dashboard",
-      "Interactive visualizations for fraud monitoring and market insights",
-      "Modular architecture enabling rapid addition of new analytics modules"
-    ],
-    "category": "FinTech",
-    "year": "2026",
-    "links": {
-      "demo": "https://finshieldai.streamlit.app/"
-    }
-  },
-  {
-    "slug": "timevault-dapp",
-    "title": "TimeVault",
-    "tagline": "Decentralized time-locked secret messaging on Ethereum",
-    "problem": "Traditional messaging platforms cannot guarantee censorship resistance, decentralized storage, or cryptographic time-based access control for sensitive communication.",
-    "approach": "Developed a full-stack decentralized application using Solidity smart contracts, React, and IPFS to enable users to send encrypted time-locked messages. Leveraged blockchain-based unlock conditions and decentralized storage through Pinata/IPFS to ensure secure, low-cost, and tamper-resistant message delivery.",
-    "stack": [
-      "Solidity",
-      "Hardhat",
-      "React",
-      "Ethers.js",
-      "IPFS",
-      "Pinata",
-      "MetaMask",
-      "Tailwind CSS",
-      "Vite",
-      "Ethereum Sepolia"
-    ],
-    "impact": [
-      "Implemented decentralized time-based message unlocking using Ethereum smart contracts",
-      "Reduced on-chain storage costs by storing encrypted content on IPFS",
-      "Built a modular Web3 frontend with wallet authentication and real-time countdown tracking"
-    ],
-    "category": "Blockchain",
-    "year": "2026",
-    "links": {
-      "demo": "https://timevault-black.vercel.app/"
-    }
-  },
-  {
     "slug": "convos",
     "title": "Convos",
     "tagline": "Real-time multi-user chat platform for seamless communication",
@@ -105,19 +154,21 @@
     "year": "2026"
   },
   {
-    "title": "Talking rabbitt",
+    "title": "Talking Rabbitt",
     "slug": "talking",
     "tagline": "Ask questions about your data in plain English. Get instant answers and visualizations.",
     "category": "Fintech",
     "year": "2025",
-    "problem": "",
-    "approach": "Upload CSV → LLM interprets question → safe pandas execution → optional Plotly chart → return answer + visualization.\n- Placeholder: add more details about safety filtering, prompt engineering, or pipeline components.\n",
+    "problem": "Exploring a CSV often requires writing queries or creating charts manually.",
+    "approach": "Built a Streamlit app that interprets plain-English questions about an uploaded CSV, runs pandas operations on the data, and returns an answer with an optional Plotly chart.",
     "stack": [
-      "Streamlit (frontend + app)",
-      "- Pandas (data processing)",
-      "- Plotly (visualization)"
+      "Streamlit",
+      "Pandas",
+      "Plotly"
     ],
-    "impact": [],
+    "impact": [
+      "Supports question-and-answer workflows and charting from an uploaded CSV."
+    ],
     "links": {
       "demo": "https://talkingrabbitai.streamlit.app/"
     }
@@ -160,42 +211,6 @@
     ],
     "links": {
       "demo": "https://studyvault-three-omega.vercel.app/"
-    }
-  },
-  {
-    "title": "Event Scout ",
-    "slug": "event-scout",
-    "tagline": "Unlock conference attendee data — discover events, extract speakers, enrich contacts, and export actionable reports.",
-    "category": "Data ",
-    "year": "2026",
-    "problem": "Conference attendee intelligence was traditionally a manual, time-consuming process: navigating event websites, copy-pasting speaker and company details into spreadsheets, searching LinkedIn profiles one by one, deduplicating entries across pages or years, and manually comparing data to identify trends. EventScout solves this by automating the entire pipeline—scraping conference sites, normalizing and deduplicating extracted data, automatically enriching contacts with LinkedIn profiles via fuzzy matching, comparing year-over-year attendance, and exporting clean, actionable reports. It transforms fragmented, unstructured web data into structured contact intelligence at scale.",
-    "approach": "The approach is to treat conference and contact data as an end-to-end workflow rather than separate tasks. It starts with an **Event Finder** that searches for relevant summits, conferences, and roundtables based on role, industry, and location—so you don't have to hunt for events manually. Once you've found an event, the **Scraper** automatically browses the event website (even crawling multiple pages) and extracts all speakers and companies. The **LinkedIn enrichment** layer then finds matching profiles for those extracted people, while the **Company POC finder** lets you do the reverse—paste a list of target companies and discover who works there. Finally, the **Dedupe/Clean List** tool compares any new list against your existing master list and removes duplicates, so you're left with only fresh contacts. The whole idea is: find events, extract attendees, enrich contacts, and clean your lists—all in one place, without switching between tabs, spreadsheets, and LinkedIn.",
-    "stack": [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Node.js",
-      "Express",
-      "Playwright",
-      "Puppeteer",
-      "Axios",
-      "Cheerio",
-      "xlsx",
-      "string-similarity",
-      "fuse.js",
-      "Server-Sent Events (SSE)"
-    ],
-    "impact": [
-      "- Turns hours of manual conference research into minutes of automated scraping and enrichment",
-      "- Eliminates copy-paste errors and incomplete data by normalizing names, companies, and designations across multiple sources",
-      "- Surfaces year-over-year trends—who returned, who dropped off, which companies are recurring—without building custom comparison spreadsheets",
-      "- Enriches raw attendee lists with verified LinkedIn profiles using free, keyless search, removing the need for manual LinkedIn prospecting",
-      "- Supplements event scraping with proactive lead generation: discover new events by role/industry and find decision-makers at target companies",
-      "- Prevents wasted outreach by deduplicating new contact lists against existing master lists before any campaign",
-      "- Produces ready-to-use Excel, CSV, and JSON exports that plug directly into CRM or outreach workflows"
-    ],
-    "links": {
-      "github": "https://github.com/SamarthKapoor1721/Event-Scrapper"
     }
   }
 ]

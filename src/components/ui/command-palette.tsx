@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, createContext, useContext } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { siteConfig } from "@/lib/site";
 import {
   Search,
   User,
@@ -57,9 +58,9 @@ export default function CommandPalette({ children }: { children: React.ReactNode
       { id: "certifications", label: "Certifications", hint: "Credentials", icon: BadgeCheck, action: go("#certifications") },
       { id: "experience", label: "Experience", hint: "Work history", icon: Briefcase, action: go("#experience") },
       { id: "contact", label: "Contact", hint: "Get in touch", icon: Mail, action: go("#contact") },
-      { id: "email", label: "Email me", hint: "kapoorsammy05@gmail.com", icon: Mail, action: ext("mailto:kapoorsammy05@gmail.com"), keywords: "mail message" },
-      { id: "github", label: "GitHub", hint: "Open profile", icon: Github, action: ext("https://github.com/SamarthKapoor1721"), keywords: "code repo" },
-      { id: "linkedin", label: "LinkedIn", hint: "Open profile", icon: Linkedin, action: ext("https://linkedin.com/") },
+      { id: "email", label: "Email me", hint: siteConfig.email, icon: Mail, action: ext(`mailto:${siteConfig.email}`), keywords: "mail message" },
+      { id: "github", label: "GitHub", hint: "Open profile", icon: Github, action: ext(siteConfig.githubUrl), keywords: "code repo" },
+      { id: "linkedin", label: "LinkedIn", hint: "Open profile", icon: Linkedin, action: ext(siteConfig.linkedinUrl) },
     ],
     [],
   );

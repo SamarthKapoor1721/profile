@@ -1,33 +1,31 @@
 [
   {
-    "role": "AI Product Manager",
-    "org": "RABBITT AI",
-    "period": "2025 — Present",
-    "summary": "Creating AI products from scratch.",
+    "role": "AI Product Manager Intern",
+    "org": "RabbittAI",
+    "period": "Apr 2026 — Present",
+    "summary": "I coordinate a five-person team on an enterprise website revamp, bringing client priorities into design, content, and development.",
     "highlights": [
-      "Defined the agent's product surface and eval rubric",
-      "Shipped categorization + cash-flow forecasting v1",
-      "Built the LLM evaluation pipeline gating releases"
+      "Shape page concepts and content structure from client feedback, clarify scope changes, and track milestones with developers.",
+      "Build automation tools for three recurring workflows across research, data collection, and content preparation.",
+      "Support go-to-market work across SEO, LinkedIn, and email, including product positioning and targeted outreach copy.",
+      "Manage content and revisions for a government-sector project based on client requirements."
     ],
     "type": "work"
   },
   {
-    "role": "Fintech and AI projects",
-    "org": "Coursework + open source",
-    "period": "2023 — 2024",
-    "summary": "Created projects on fintech ,AI and building full stack apps.",
+    "role": "Invited Jury Member, Smart India Internal Hackathon",
+    "org": "Bennett University · School of AI",
+    "period": "Sep 2026",
+    "summary": "Evaluated projects and mentored teams competing in the university’s internal Smart India Hackathon (SIH-26).",
     "highlights": [],
-    "type": "project"
+    "type": "achievement"
   },
   {
-    "role": "B.Tech, Computer Science",
-    "org": "University",
-    "period": "2023 — 2027",
-    "summary": "Concentration in data systems, ML, and applied financial computing.",
-    "highlights": [
-      "Coursework: Algorithms, ML, DBMS, Distributed Systems",
-      "Self-study: market microstructure, capital markets, agentic AI"
-    ],
+    "role": "Bachelor of Engineering in Computer Science",
+    "org": "Chitkara University · Punjab, India",
+    "period": "Jul 2023 — May 2027 (expected)",
+    "summary": "CGPA of 8.72. My studies cover data structures, algorithms, and machine learning fundamentals.",
+    "highlights": [],
     "type": "education"
   }
 ]

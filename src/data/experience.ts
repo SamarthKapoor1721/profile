@@ -6,7 +6,7 @@ export type ExperienceItem = {
   period: string;
   summary: string;
   highlights: string[];
-  type: "work" | "project" | "education";
+  type: "work" | "project" | "education" | "achievement";
 };
 
 export const experience: ExperienceItem[] = experienceJson as ExperienceItem[];

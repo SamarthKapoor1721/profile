@@ -6,7 +6,8 @@ export type Certification = {
   date: string; // YYYY-MM
   credentialUrl?: string;
   image: string;
-  category: "AI" | "Fintech" | "Data" | "Product";
+  thumbnail?: string;
+  category: "AI" | "Fintech" | "Data" | "Product" | "Cloud";
 };
 
 export const certifications: Certification[] = certificationsJson as Certification[];

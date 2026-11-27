@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { siteConfig } from "@/lib/site";
 
 const schema = z.object({
   name: z.string().min(2).max(100),
@@ -8,7 +9,7 @@ const schema = z.object({
   website: z.string().optional(), // honeypot
 });
 
-const TO = process.env.CONTACT_TO_EMAIL || "kapoorsammy05@gmail.com";
+const TO = process.env.CONTACT_TO_EMAIL || siteConfig.email;
 const FROM = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
 
 export const runtime = "nodejs";

@@ -7,10 +7,10 @@ import { revealEase, WordsPullUp } from "@/components/ui/words-pull-up";
 import { siteConfig } from "@/lib/site";
 
 const stats = [
-  { label: "Forecast accuracy", value: "92%" },
-  { label: "Risk model AUC", value: "0.84" },
-  { label: "Inference latency", value: "<50ms" },
-  { label: "Corridors modeled", value: "12" },
+  { label: "Team members on the website revamp", value: "5" },
+  { label: "Workflows targeted for automation", value: "3" },
+  { label: "UPI transactions used for fraud modeling", value: "5,000+" },
+  { label: "Computer Science CGPA", value: "8.72" },
 ];
 
 export default function Hero() {
@@ -24,7 +24,7 @@ export default function Hero() {
         <div aria-hidden className="hero-shade pointer-events-none absolute inset-0" />
         <div className="hero-layout">
           <div className="min-w-0">
-            <p className="hero-availability mb-6 sm:mb-7">Available for AI and fintech roles</p>
+            <p className="hero-availability mb-6 sm:mb-7">AI products · Automation · Full-stack development</p>
             <h1 className="hero-title">
               <WordsPullUp
                 segments={[{ text: siteConfig.name, className: "relative block w-fit" }]}
@@ -41,9 +41,9 @@ export default function Hero() {
             transition={reduced ? { duration: 0 } : { duration: 0.65, delay: 0.5, ease: revealEase }}
             className="hero-summary"
           >
-            <p className="text-lg font-bold leading-snug text-foreground">AI Product Manager · Data Science &amp; Fintech</p>
+            <p className="text-lg font-bold leading-snug text-foreground">{siteConfig.role} at RabbittAI</p>
             <p className="mt-3 max-w-sm text-base leading-relaxed text-foreground/80">
-              I build intelligent money infrastructure — pairing agentic ML pipelines with payments and market-structure expertise to ship data products that are measured, not guessed.
+              I study Computer Science at Chitkara University. I turn product requirements into working software, from workflow automation and risk dashboards to AI-assisted rental tools.
             </p>
             <motion.div
               initial={{ y: 16, opacity: 0.8 }}

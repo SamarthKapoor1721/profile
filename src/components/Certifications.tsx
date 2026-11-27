@@ -27,73 +27,77 @@ export default function Certifications() {
       <SectionHeading
         eyebrow="Certifications"
         title="Credentials & coursework."
-        description="Verified technical certificates and professional programs across AI, fintech, and data. Click any credential to view it."
+        description="Coursework in AI, cloud computing, fintech, and software development. Open a thumbnail to view the certificate."
       />
 
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {certifications.map((c, i) => (
-          <motion.div
-            key={`${c.name}-${c.date}`}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ delay: i * 0.05, duration: 0.5 }}
-          >
-            <GlassPanel className="p-5 h-full rounded-xl border border-border-soft hover:border-primary-500/30 transition-colors">
-              {isPdf(c.image) ? (
-                <CertSeal cert={c} onView={() => setActive(c)} />
-              ) : (
-                <button
-                  onClick={() => setActive(c)}
-                  className="group relative mb-4 block h-36 w-full overflow-hidden rounded-lg border border-border-soft bg-background/80"
-                >
-                  <Image
-                    src={c.image}
-                    alt={`${c.name} credential`}
-                    width={1200}
-                    height={675}
-                    unoptimized
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute inset-0 grid place-items-center bg-background/50 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-                      <Eye className="h-4 w-4" /> View
-                    </span>
-                  </span>
-                  {/* persistent affordance for touch (no hover) */}
-                  <span className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-md border border-border-soft bg-background/70 text-foreground-muted md:hidden">
-                    <Eye className="h-3.5 w-3.5" />
-                  </span>
-                </button>
-              )}
+        {certifications.map((c, i) => {
+          const preview = c.thumbnail?.trim() || (isPdf(c.image) ? null : c.image);
 
-              <div className="flex items-center justify-between">
-                <BadgeCheck className="h-5 w-5 text-primary-400" />
-                <span className="chip">{c.category}</span>
-              </div>
-
-              <h3 className="mt-4 font-sans text-base font-bold leading-snug text-foreground">
-                {c.name}
-              </h3>
-              <p className="mt-1 text-sm text-foreground-muted">{c.issuer}</p>
-
-              <div className="mt-5 flex items-center justify-between border-t border-border-soft pt-3 text-xs">
-                <span className="font-mono text-foreground-subtle">{formatDate(c.date)}</span>
-                {c.credentialUrl && c.credentialUrl !== "#" && (
-                  <a
-                    href={c.credentialUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-primary-400 hover:text-primary-500 transition-colors focus-ring"
+          return (
+            <motion.div
+              key={`${c.name}-${c.date}`}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: i * 0.05, duration: 0.5 }}
+            >
+              <GlassPanel className="p-5 h-full rounded-xl border border-border-soft hover:border-primary-500/30 transition-colors">
+                {preview ? (
+                  <button
+                    type="button"
+                    aria-label={`View ${c.name.trim()} certificate`}
+                    onClick={() => setActive(c)}
+                    className="group relative mb-4 block aspect-[4/3] w-full overflow-hidden rounded-lg border border-border-soft bg-background/80 focus-ring"
                   >
-                    Verify <ExternalLink className="h-3 w-3" />
-                  </a>
+                    <Image
+                      src={preview}
+                      alt=""
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-contain p-2"
+                    />
+                    <span aria-hidden className="absolute inset-0 grid place-items-center bg-background/50 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
+                        <Eye className="h-4 w-4" /> View
+                      </span>
+                    </span>
+                    <span aria-hidden className="absolute right-2 top-2 hidden h-7 w-7 place-items-center rounded-md border border-border-soft bg-background/70 text-foreground-muted [@media(hover:none)]:grid">
+                      <Eye className="h-3.5 w-3.5" />
+                    </span>
+                  </button>
+                ) : c.image ? <CertSeal cert={c} onView={() => setActive(c)} /> : null}
+
+                <div className="flex items-center justify-between">
+                  <BadgeCheck className="h-5 w-5 text-primary-400" />
+                  <span className="chip">{c.category}</span>
+                </div>
+
+                <h3 className="mt-4 font-sans text-base font-bold leading-snug text-foreground">
+                  {c.name}
+                </h3>
+                <p className="mt-1 text-sm text-foreground-muted">{c.issuer}</p>
+
+                {(c.date || (c.credentialUrl && c.credentialUrl !== "#")) && (
+                  <div className="mt-5 flex items-center justify-between border-t border-border-soft pt-3 text-xs">
+                    {c.date && <span className="font-mono text-foreground-subtle">{formatDate(c.date)}</span>}
+                    {c.credentialUrl && c.credentialUrl !== "#" && (
+                      <a
+                        href={c.credentialUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ml-auto inline-flex items-center gap-1 text-primary-400 hover:text-primary-500 transition-colors focus-ring"
+                      >
+                        Verify <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
                 )}
-              </div>
-            </GlassPanel>
-          </motion.div>
-        ))}
+              </GlassPanel>
+            </motion.div>
+          );
+        })}
       </div>
 
       <AnimatePresence>
@@ -107,8 +111,10 @@ export default function Certifications() {
 function CertSeal({ cert, onView }: { cert: Certification; onView: () => void }) {
   return (
     <button
+      type="button"
+      aria-label={`View ${cert.name.trim()} certificate`}
       onClick={onView}
-      className="group relative mb-4 grid h-36 w-full place-items-center overflow-hidden rounded-lg border border-border-soft bg-background/80"
+      className="group relative mb-4 grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-lg border border-border-soft bg-background/80 focus-ring"
     >
       {/* layered background: emerald glow + fine guilloché lines */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgb(var(--primary-500)/0.14),transparent_70%)]" />

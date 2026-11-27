@@ -1,5 +1,5 @@
 import Hero from "@/components/Hero";
-import TechMarquee from "@/components/TechMarquee";
+import TechStack from "@/components/TechStack";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
@@ -13,7 +13,7 @@ export default function HomePage() {
       <Hero />
       <About />
       <Skills />
-      <TechMarquee />
+      <TechStack />
       <Projects />
       <Experience />
       <Certifications />

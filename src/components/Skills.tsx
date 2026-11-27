@@ -1,14 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ChartNoAxesCombined, Check, Code2, Network } from "lucide-react";
+import { ArrowUpRight, ListChecks, Check, Code2, Network } from "lucide-react";
 import { skills } from "@/data/skills";
 import BackgroundVideo from "@/components/ui/background-video";
 import { revealEase, WordsPullUp } from "@/components/ui/words-pull-up";
 
 const categoryIcons: Record<string, typeof Network> = {
   "data-science": Network,
-  fintech: ChartNoAxesCombined,
+  product: ListChecks,
   engineering: Code2,
 };
 
@@ -27,10 +27,10 @@ export default function Skills() {
       <div className="container-prose">
         <p className="kicker">Skills</p>
         <h2 className="mt-4 max-w-4xl text-pretty text-4xl leading-[1.04] tracking-[-0.055em] md:text-6xl">
-          <WordsPullUp segments={[{ text: "A stack built for financial data products." }]} className="flex flex-wrap gap-x-[0.23em]" />
+          <WordsPullUp segments={[{ text: "Tools for product delivery and software development." }]} className="flex flex-wrap gap-x-[0.23em]" />
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-foreground-muted">
-          Machine-learning tooling, quantitative pipelines, and full-stack engineering — the layers I work across to ship reliable systems.
+          I work across product planning, AI and data, and full-stack development.
         </p>
 
         <div className="mt-9 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
@@ -51,11 +51,10 @@ export default function Skills() {
                 </div>
                 <h3 className="mt-5 text-xl tracking-tight">{label}</h3>
                 <ul className="mt-4 space-y-2.5 border-t border-border-soft pt-4 text-sm">
-                  {items.map(({ name, level }) => (
-                    <li key={name} className="grid grid-cols-[auto_1fr_auto] items-start gap-2 text-foreground-muted">
+                  {items.map((name) => (
+                    <li key={name} className="flex items-start gap-2 text-foreground-muted">
                       <Check size={15} className="mt-0.5 text-primary" aria-hidden />
                       <span>{name}</span>
-                      <span className="tabular-nums text-foreground-subtle" aria-label={`Skill rating ${level} out of 100`}>{level}</span>
                     </li>
                   ))}
                 </ul>

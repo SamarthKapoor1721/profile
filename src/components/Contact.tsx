@@ -1,5 +1,7 @@
 "use client";
 
+import { siteConfig } from "@/lib/site";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { z } from "zod";
@@ -72,7 +74,7 @@ export default function Contact() {
       <SectionHeading
         eyebrow="Contact"
         title="Let's build something."
-        description="Open to AI and fintech product roles, collaborations, and interesting problems. Drop a message or reach out directly."
+        description="Get in touch about AI product work, software engineering, or a project you’d like to collaborate on."
         align="center"
       />
 
@@ -82,9 +84,9 @@ export default function Contact() {
           <h3 className="font-display text-2xl tracking-wide text-foreground">Reach out directly</h3>
 
           <div className="mt-6 space-y-3">
-            <ContactRow icon={Mail} label="kapoorsammy05@gmail.com" href="mailto:kapoorsammy05@gmail.com" />
-            <ContactRow icon={Linkedin} label="LinkedIn" href="https://linkedin.com/" />
-            <ContactRow icon={Github} label="GitHub" href="https://github.com/SamarthKapoor1721" />
+            <ContactRow icon={Mail} label={siteConfig.email} href={`mailto:${siteConfig.email}`} />
+            <ContactRow icon={Linkedin} label="LinkedIn" href={siteConfig.linkedinUrl} />
+            <ContactRow icon={Github} label="GitHub" href={siteConfig.githubUrl} />
           </div>
         </GlassPanel>
 
@@ -123,10 +125,7 @@ export default function Contact() {
                 error={errors.message}
               />
 
-              <div className="flex items-center justify-between gap-4 pt-2">
-                <span className="text-xs text-foreground-subtle">
-                  Usually replies within a day.
-                </span>
+              <div className="flex justify-end pt-2">
                 <Button type="submit" variant="primary" disabled={pending} className="gap-2">
                   {pending ? "Sending…" : "Send message"} <Send className="h-4 w-4" />
                 </Button>

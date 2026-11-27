@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site";
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 
@@ -9,12 +10,12 @@ export default function Footer() {
       <div className="container-prose flex flex-col items-start justify-between gap-6 py-10 sm:flex-row sm:items-center">
         <div>
           <Link href="/" className="rounded-sm text-2xl tracking-tight focus-ring">Samarth Kapoor</Link>
-          <p className="mt-1 text-sm text-foreground-muted">AI Product Manager · Data Science &amp; Fintech</p>
+          <p className="mt-1 text-sm text-foreground-muted">{siteConfig.role} · Software Engineering</p>
         </div>
         <div className="flex items-center gap-2">
-          <Social href="https://github.com/SamarthKapoor1721" label="GitHub"><Github size={17} aria-hidden /></Social>
-          <Social href="https://linkedin.com/" label="LinkedIn"><Linkedin size={17} aria-hidden /></Social>
-          <Social href="mailto:kapoorsammy05@gmail.com" label="Email"><Mail size={17} aria-hidden /></Social>
+          <Social href={siteConfig.githubUrl} label="GitHub"><Github size={17} aria-hidden /></Social>
+          <Social href={siteConfig.linkedinUrl} label="LinkedIn"><Linkedin size={17} aria-hidden /></Social>
+          <Social href={`mailto:${siteConfig.email}`} label="Email"><Mail size={17} aria-hidden /></Social>
         </div>
       </div>
       <div className="container-prose">

@@ -1,0 +1,88 @@
+.section {
+  background:
+    linear-gradient(95deg, #141d25 8%, #202d36ed 57%, #21303bc9),
+    url("/media/portfolio-hero.jpg") right 36% / cover no-repeat,
+    #202d36;
+}
+
+.reels {
+  --row-height: 5.5rem;
+}
+
+.viewport {
+  height: var(--row-height);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+.track {
+  /* Each stagger is one second and each slide takes half a second. */
+  animation: scroll-tools-mobile 20s ease-in-out infinite paused;
+}
+
+.section[data-in-view="true"] .track {
+  animation-play-state: running;
+}
+
+.section:focus-within .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .section:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.tool {
+  height: var(--row-height);
+}
+
+/* Two columns take turns, so a reel advances once every two seconds. */
+@keyframes scroll-tools-mobile {
+  0%, 2.5% { transform: translateY(0); }
+  5%, 12.5% { transform: translateY(calc(-1 * var(--row-height))); }
+  15%, 22.5% { transform: translateY(calc(-2 * var(--row-height))); }
+  25%, 32.5% { transform: translateY(calc(-3 * var(--row-height))); }
+  35%, 42.5% { transform: translateY(calc(-4 * var(--row-height))); }
+  45%, 52.5% { transform: translateY(calc(-5 * var(--row-height))); }
+  55%, 62.5% { transform: translateY(calc(-6 * var(--row-height))); }
+  65%, 72.5% { transform: translateY(calc(-7 * var(--row-height))); }
+  75%, 82.5% { transform: translateY(calc(-8 * var(--row-height))); }
+  85%, 92.5% { transform: translateY(calc(-9 * var(--row-height))); }
+  95%, 100% { transform: translateY(calc(-10 * var(--row-height))); }
+}
+
+/* Five columns take turns, so a reel advances once every five seconds. */
+@keyframes scroll-tools-desktop {
+  0%, 2.5% { transform: translateY(0); }
+  5%, 27.5% { transform: translateY(calc(-1 * var(--row-height))); }
+  30%, 52.5% { transform: translateY(calc(-2 * var(--row-height))); }
+  55%, 77.5% { transform: translateY(calc(-3 * var(--row-height))); }
+  80%, 100% { transform: translateY(calc(-4 * var(--row-height))); }
+}
+
+@media (min-width: 768px) {
+  .reels {
+    --row-height: 6.5rem;
+  }
+
+  .track {
+    animation-name: scroll-tools-desktop;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reels {
+    --row-height: 3.5rem;
+  }
+
+  .viewport {
+    height: auto;
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+  }
+}

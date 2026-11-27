@@ -16,6 +16,7 @@ type Field = {
   label: string;
   kind: FieldKind;
   options?: string[];
+  accept?: string;
   required?: boolean;
   placeholder?: string;
   help?: string;
@@ -45,7 +46,7 @@ const FIELDS: Record<ContentType, Field[]> = {
     { name: "role", label: "Role", kind: "text", required: true },
     { name: "org", label: "Organization", kind: "text", required: true },
     { name: "period", label: "Period", kind: "text", placeholder: "2025 — Present" },
-    { name: "type", label: "Type", kind: "select", options: ["work", "project", "education"] },
+    { name: "type", label: "Type", kind: "select", options: ["work", "project", "education", "achievement"] },
     { name: "summary", label: "Summary", kind: "textarea" },
     { name: "highlights", label: "Highlights", kind: "stringlist", help: "One bullet per line" },
   ],
@@ -53,9 +54,10 @@ const FIELDS: Record<ContentType, Field[]> = {
     { name: "name", label: "Name", kind: "text", required: true },
     { name: "issuer", label: "Issuer", kind: "text", required: true },
     { name: "date", label: "Date", kind: "text", placeholder: "2025-02", help: "Format YYYY-MM" },
-    { name: "category", label: "Category", kind: "select", options: ["AI", "Fintech", "Data", "Product"] },
+    { name: "category", label: "Category", kind: "select", options: ["AI", "Fintech", "Data", "Product", "Cloud"] },
     { name: "credentialUrl", label: "Credential URL", kind: "text", placeholder: "https://… or #" },
-    { name: "image", label: "Image or PDF", kind: "image", required: true, help: "Upload a screenshot/image or the Coursera PDF certificate" },
+    { name: "image", label: "Image or PDF", kind: "image", help: "Upload a certificate image or PDF if available" },
+    { name: "thumbnail", label: "Thumbnail image", kind: "image", accept: "image/*", help: "Optional preview for a PDF certificate" },
   ],
 };
 
@@ -268,7 +270,7 @@ function Dashboard({ password, onLogout }: { password: string; onLogout: () => v
               type={type}
               data={editing.data}
               isNew={editing.index === null}
-              onChange={(data) => setEditing((e) => (e ? { ...e, data } : e))}
+              onChange={(update) => setEditing((e) => (e ? { ...e, data: update(e.data) } : e))}
               onSave={save}
               onCancel={() => setEditing(null)}
               password={password}
@@ -300,12 +302,18 @@ function Editor({
   type: ContentType;
   data: Record<string, unknown>;
   isNew: boolean;
-  onChange: (d: Record<string, unknown>) => void;
+  onChange: (update: (data: Record<string, unknown>) => Record<string, unknown>) => void;
   onSave: () => void;
   onCancel: () => void;
   password: string;
 }) {
-  const set = (name: string, value: unknown) => onChange({ ...data, [name]: value });
+  const set = (name: string, value: unknown) => onChange((current) => {
+    const next = { ...current, [name]: value };
+    if (type === "certifications" && name === "image" && value !== current.image) {
+      delete next.thumbnail;
+    }
+    return next;
+  });
 
   return (
     <div className="rounded-xl border border-border-soft bg-background-elevated/40 p-6">
@@ -373,7 +381,7 @@ function FieldInput({
           </select>
         )}
         {field.kind === "image" && (
-          <ImageField value={String(value ?? "")} onChange={onChange} password={password} />
+          <ImageField value={String(value ?? "")} onChange={onChange} password={password} accept={field.accept} />
         )}
         {field.kind === "links" && (
           <LinksField value={(value as Record<string, string>) ?? {}} onChange={onChange} />
@@ -398,7 +406,14 @@ function LinksField({ value, onChange }: { value: Record<string, string>; onChan
   );
 }
 
-function ImageField({ value, onChange, password }: { value: string; onChange: (v: unknown) => void; password: string }) {
+function ImageField({
+  value, onChange, password, accept = "image/*,application/pdf",
+}: {
+  value: string;
+  onChange: (v: unknown) => void;
+  password: string;
+  accept?: string;
+}) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -445,12 +460,12 @@ function ImageField({ value, onChange, password }: { value: string; onChange: (v
         <input
           ref={inputRef}
           type="file"
-          accept="image/*,application/pdf"
+          accept={accept}
           className="hidden"
           onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ""; }}
         />
       </div>
-      <input className={`${inputCls} mt-2 font-mono text-xs`} placeholder="/images/… or /images/uploads/cert.pdf" value={value} onChange={(e) => onChange(e.target.value)} />
+      <input className={`${inputCls} mt-2 font-mono text-xs`} placeholder="/images/uploads/…" value={value} onChange={(e) => onChange(e.target.value)} />
       {err && <p className="mt-1 text-xs text-accent-danger">{err}</p>}
     </div>
   );

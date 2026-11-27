@@ -1,6 +1,7 @@
+import { siteConfig } from "@/lib/site";
 import { ImageResponse } from "next/og";
 
-export const alt = "Samarth Kapoor — AI Product Manager · Data Science · Fintech";
+export const alt = siteConfig.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,17 +50,17 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05 }}>
             Samarth Kapoor
           </div>
-          <div style={{ fontSize: 38, color: "#DEDBC8", marginTop: 16 }}>
-            AI Product Manager · Data Science &amp; Fintech
+          <div style={{ fontSize: 34, color: "#DEDBC8", marginTop: 16 }}>
+            AI Product Management &amp; Software Engineering
           </div>
         </div>
 
         <div style={{ fontSize: 24, color: "#B5B3A7", display: "flex", gap: 24 }}>
-          <span>Agentic ML</span>
+          <span>AI products</span>
           <span style={{ color: "#5D5B52" }}>/</span>
-          <span>Payments &amp; markets</span>
+          <span>Automation</span>
           <span style={{ color: "#5D5B52" }}>/</span>
-          <span>Data products</span>
+          <span>Full-stack development</span>
         </div>
       </div>
     ),

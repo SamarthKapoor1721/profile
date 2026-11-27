@@ -3,18 +3,22 @@
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { experience } from "@/data/experience";
-import { Briefcase, FlaskConical, GraduationCap } from "lucide-react";
+import { Award, Briefcase, FlaskConical, GraduationCap } from "lucide-react";
 
-const iconFor = (t: string) =>
-  t === "work" ? Briefcase : t === "project" ? FlaskConical : GraduationCap;
+const experienceIcons = {
+  work: Briefcase,
+  project: FlaskConical,
+  education: GraduationCap,
+  achievement: Award,
+};
 
 export default function Experience() {
   return (
     <section id="experience" className="container-prose py-24 md:py-32">
       <SectionHeading
         eyebrow="Experience"
-        title="Where I've been working."
-        description="Product leadership, data-systems research, and quantitative engineering — in chronological order."
+        title="Experience & education."
+        description="My internship at RabbittAI, Computer Science studies, and work with student hackathon teams."
       />
 
       <div className="mt-14 relative">
@@ -25,7 +29,7 @@ export default function Experience() {
 
         <ul className="space-y-10">
           {experience.map((item, i) => {
-            const Icon = iconFor(item.type);
+            const Icon = experienceIcons[item.type] ?? GraduationCap;
             const isActive = item.period.includes("Present");
 
             return (
