@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import ResumeButton from "@/components/ui/ResumeButton";
 import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
 import { useCommandPalette } from "@/components/ui/command-palette";
 import { Menu, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { siteConfig } from "@/lib/site";
 
 const links = [
   { href: "#about", label: "About" },
@@ -44,6 +44,17 @@ export default function Navbar({ hasResume }: { hasResume: boolean }) {
       </Link>
     ));
 
+  const resumeLink = (className: string) => (
+    <a
+      href={siteConfig.resumeUrl}
+      download={siteConfig.resumeFilename}
+      onClick={() => setMenuOpen(false)}
+      className={cn("focus-ring rounded-full border border-foreground/20 px-3 py-2 text-sm text-foreground/85 hover:text-foreground", className)}
+    >
+      Résumé
+    </a>
+  );
+
   return (
     <header className="portfolio-nav">
       <div className="portfolio-nav-bar">
@@ -54,7 +65,7 @@ export default function Navbar({ hasResume }: { hasResume: boolean }) {
           {navigationLinks()}
         </nav>
         <div className="flex items-center gap-2">
-          {hasResume && <ResumeButton className="hidden md:inline-flex !rounded-full !border-foreground/20 !bg-black !shadow-none" />}
+          {hasResume && resumeLink("hidden md:inline-flex")}
           <button
             type="button"
             onClick={() => { setMenuOpen(false); open(); }}
@@ -78,7 +89,7 @@ export default function Navbar({ hasResume }: { hasResume: boolean }) {
       </div>
       <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen} className="portfolio-mobile-nav md:!hidden">
         {navigationLinks(true)}
-        {hasResume && <ResumeButton className="m-2 !rounded-full !border-foreground/20 !bg-black !shadow-none" />}
+        {hasResume && resumeLink("m-2")}
       </nav>
     </header>
   );

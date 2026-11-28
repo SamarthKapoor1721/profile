@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import BackgroundVideo from "@/components/ui/background-video";
+import ResumeButton from "@/components/ui/ResumeButton";
 import { revealEase, WordsPullUp } from "@/components/ui/words-pull-up";
 import { siteConfig } from "@/lib/site";
 
@@ -57,6 +58,7 @@ export default function Hero() {
               </a>
               <a href="#contact" className="rounded-sm text-sm text-foreground/85 underline decoration-foreground/35 underline-offset-4 hover:text-foreground focus-ring">Get in touch</a>
             </motion.div>
+            <ResumeButton />
           </motion.div>
         </div>
       </div>

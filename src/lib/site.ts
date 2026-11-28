@@ -20,4 +20,5 @@ export const siteConfig = {
   linkedinUrl: "https://www.linkedin.com/in/samarthkapoor1",
   // Drop the PDF at public/resume.pdf — the preview/download button reads it from here.
   resumeUrl: "/resume.pdf",
+  resumeFilename: "Samarth-Kapoor-Resume.pdf",
 };
